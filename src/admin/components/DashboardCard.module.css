@@ -1,0 +1,88 @@
+.card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  border-radius: 12px;
+  padding: 20px;
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #525252;
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon.green {
+  background-color: #F0F7F4;
+  color: #2D6A4F;
+}
+
+.icon.blue {
+  background-color: #EFF6FF;
+  color: #2563EB;
+}
+
+.icon.orange {
+  background-color: #FFF7ED;
+  color: #EA580C;
+}
+
+.icon.purple {
+  background-color: #FAF5FF;
+  color: #9333EA;
+}
+
+.value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111111;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.change {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.change.up {
+  color: #16A34A;
+}
+
+.change.down {
+  color: #DC2626;
+}
+
+.period {
+  font-size: 12px;
+  color: #A3A3A3;
+}

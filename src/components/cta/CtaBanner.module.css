@@ -1,0 +1,87 @@
+.ctaBanner {
+  background-color: var(--color-primary-dark);
+  border-radius: var(--radius-lg);
+  margin-inline: var(--space-6);
+  margin-block: var(--space-10);
+  padding: var(--space-8) var(--space-8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  position: relative;
+  overflow: hidden;
+}
+
+.ctaBannerLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  position: relative;
+  z-index: 1;
+}
+
+.ctaBannerIcon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--color-text-on-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ctaBannerTitle {
+  color: var(--color-text-on-dark);
+  font-size: 1.5rem;
+  margin-bottom: var(--space-1);
+}
+
+.ctaBannerSubtitle {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: var(--fs-small);
+}
+
+.ctaBannerActions {
+  display: flex;
+  gap: var(--space-3);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.ctaBannerActions :global(.btn-primary) {
+  background-color: var(--color-text-on-dark);
+  color: var(--color-primary-dark);
+  border-color: var(--color-text-on-dark);
+}
+
+.ctaBannerActions :global(.btn-primary:hover) {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.ctaBannerActions :global(.btn-secondary) {
+  color: var(--color-text-on-dark);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.ctaBannerActions :global(.btn-secondary:hover) {
+  border-color: var(--color-text-on-dark);
+}
+
+@media (max-width: 720px) {
+  .ctaBanner {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-inline: var(--space-4);
+  }
+
+  .ctaBannerActions {
+    width: 100%;
+  }
+
+  .ctaBannerActions .btn {
+    flex: 1;
+  }
+}

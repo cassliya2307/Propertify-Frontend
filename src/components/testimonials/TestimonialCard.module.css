@@ -1,0 +1,57 @@
+.testimonialCard {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  height: 100%;
+}
+
+.testimonialCardStars {
+  display: flex;
+  gap: 2px;
+  color: var(--color-star);
+  font-size: 0.9rem;
+}
+
+.testimonialCardQuote {
+  font-size: var(--fs-small);
+  color: var(--color-text-body);
+  line-height: var(--lh-relaxed);
+  flex: 1;
+}
+
+.testimonialCardAuthor {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.testimonialCardAvatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-small);
+  flex-shrink: 0;
+}
+
+.testimonialCardName {
+  display: block;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-primary);
+}
+
+.testimonialCardRole {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}

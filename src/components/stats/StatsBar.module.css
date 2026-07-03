@@ -1,0 +1,69 @@
+﻿.statsBar {
+  background-color: var(--color-bg-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  margin-inline: var(--space-6);
+  padding-block: var(--space-6);
+}
+
+.statsBarGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+}
+
+.statsBarItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.statsBarIcon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
+}
+
+.statsBarValue {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: var(--fw-bold);
+  color: var(--color-text-primary);
+}
+
+.statsBarLabel {
+  display: block;
+  font-size: var(--fs-small);
+  color: var(--color-text-primary);
+  font-weight: var(--fw-medium);
+}
+
+.statsBarSublabel {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 900px) {
+  .statsBarGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .statsBarGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .statsBar {
+    margin-inline: var(--space-4);
+  }
+}

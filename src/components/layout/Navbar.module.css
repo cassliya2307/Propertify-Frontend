@@ -1,0 +1,93 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbarInner {
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.navbarBrand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.navbarLogo {
+  color: var(--color-primary);
+  display: flex;
+}
+
+.navbarBrandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.navbarBrandName {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-bold);
+  font-size: 1.1rem;
+  color: var(--color-text-primary);
+}
+
+.navbarBrandSub {
+  font-size: 0.65rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.navbarLinks {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.navbarLink {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-body);
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.navbarLink:hover {
+  color: var(--color-text-primary);
+}
+
+.navbarLinkActive {
+  color: var(--color-text-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+.navbarActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .navbarLinks {
+    display: none;
+  }
+
+  .navbarBrandSub {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .navbarActions :global(.btn-secondary) {
+    display: none;
+  }
+}
