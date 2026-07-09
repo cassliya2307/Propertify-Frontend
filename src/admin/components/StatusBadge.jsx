@@ -7,7 +7,10 @@ import styles from './StatusBadge.module.css';
 function StatusBadge({ status }) {
   const labelMap = {
     verified: 'Verified',
+    approved: 'Approved',
     pending: 'Pending',
+    assigned: 'Assigned',
+    'in-progress': 'In Progress',
     rejected: 'Rejected',
     active: 'Active',
     inactive: 'Inactive',

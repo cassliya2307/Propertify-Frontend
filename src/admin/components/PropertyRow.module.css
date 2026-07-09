@@ -1,0 +1,250 @@
+.row {
+  border-bottom: 1px solid #E5E7E6;
+  transition: background-color 0.15s ease;
+}
+
+.row:hover {
+  background-color: #F6F7F6;
+}
+
+.idCell {
+  padding: 16px 20px;
+}
+
+.propertyId {
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: #14171A;
+}
+
+.imageCell {
+  padding: 12px 10px;
+  width: 70px;
+}
+
+.thumbnail {
+  width: 50px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #E5E7E6;
+  cursor: pointer;
+}
+
+.titleCell {
+  padding: 12px 20px;
+  max-width: 260px;
+}
+
+.titleBtn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.titleText {
+  font-size: 14px;
+  font-weight: 600;
+  color: #14171A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.valueText {
+  font-size: 12px;
+  color: #14532D;
+  font-weight: 550;
+  margin-top: 2px;
+}
+
+.addressCell {
+  padding: 12px 20px;
+  max-width: 220px;
+}
+
+.address {
+  font-size: 13px;
+  color: #5B6360;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ownerCell {
+  padding: 12px 20px;
+}
+
+.ownerName {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #14171A;
+}
+
+.ownerId {
+  display: block;
+  font-size: 11px;
+  color: #8A908D;
+  margin-top: 1px;
+}
+
+.typeCell {
+  padding: 12px 20px;
+}
+
+.typeBadge {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  text-transform: uppercase;
+  background-color: #E5E7E6;
+  color: #5B6360;
+}
+
+.typeBadge.residential { background-color: #EBF7F2; color: #14532D; }
+.typeBadge.commercial { background-color: #EFF6FF; color: #1D4ED8; }
+.typeBadge.industrial { background-color: #FFF7ED; color: #C2410C; }
+.typeBadge.agricultural { background-color: #FEFCE8; color: #854D0E; }
+.typeBadge.mixed-use { background-color: #FAF5FF; color: #6B21A8; }
+
+.trustScoreBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 24px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.scoreGreen { background-color: #F0FDF4; color: #16A34A; }
+.scoreYellow { background-color: #FEFCE8; color: #CA8A04; }
+.scoreRed { background-color: #FEF2F2; color: #DC2626; }
+
+.insurancePill {
+  display: inline-flex;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.insActive { background-color: #EBF7F2; color: #14532D; }
+.insExpired { background-color: #FFF7ED; color: #C2410C; }
+.insNone { background-color: #F5F5F5; color: #737373; }
+
+.dateCell {
+  padding: 12px 20px;
+  font-size: 13px;
+  color: #5B6360;
+}
+
+/* Actions Dropdown */
+.actionsCell {
+  width: 60px;
+  text-align: center;
+  position: relative;
+  padding: 12px 20px;
+}
+
+.actionBtn {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #525252;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.actionBtn:hover, .actionActive {
+  background-color: #F5F5F5;
+  border-color: #E5E5E5;
+  color: #2D6A4F;
+}
+
+.dropdownWrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdownMenu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 6px;
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7E6;
+  border-radius: 8px;
+  box-shadow: 0 10px 15px -3px rgba(20, 23, 26, 0.1), 0 4px 6px -2px rgba(20, 23, 26, 0.05);
+  z-index: 50;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0;
+}
+
+.dropdownItem {
+  background: none;
+  border: none;
+  padding: 8px 16px;
+  font-size: 13px;
+  color: #5B6360;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  transition: all 0.15s;
+}
+
+.dropdownItem svg {
+  color: #8A908D;
+  transition: color 0.15s;
+  flex-shrink: 0;
+}
+
+.dropdownItem:hover {
+  background-color: #F6F7F6;
+  color: #14532D;
+}
+
+.dropdownItem:hover svg {
+  color: #14532D;
+}
+
+.dropdownItem.danger {
+  color: #DC2626;
+}
+
+.dropdownItem.danger svg {
+  color: #DC2626;
+}
+
+.dropdownItem.danger:hover {
+  background-color: #FEF2F2;
+  color: #DC2626;
+}
+
+.divider {
+  height: 1px;
+  background-color: #E5E7E6;
+  margin: 6px 0;
+}

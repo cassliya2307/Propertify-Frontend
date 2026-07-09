@@ -1,0 +1,171 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.calculatorHeader {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  background-color: #f8fafc;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.scoreGauge, .riskStatus {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gaugeLabel {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.gaugeValue {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.riskBadge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  align-self: flex-start;
+  text-transform: uppercase;
+}
+
+.low_risk { background-color: #d1fae5; color: #065f46; }
+.medium_risk { background-color: #fef3c7; color: #d97706; }
+.high_risk { background-color: #fee2e2; color: #991b1b; }
+
+/* List of factors */
+.factorsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.factorCard {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.factorMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-grow: 1;
+}
+
+.factorNameRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.factorNameRow strong {
+  font-size: 13.5px;
+  color: #0f172a;
+}
+
+.weightLabel {
+  font-size: 10.5px;
+  color: #2563eb;
+  background-color: #eff6ff;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 650;
+}
+
+.factorNotes {
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+.sliderControl {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  width: 160px;
+  flex-shrink: 0;
+}
+
+.scoreVal {
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.rangeInput {
+  width: 100%;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+/* Action Row */
+.actionRow {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 16px;
+}
+
+.reevalBtn, .approveBtn {
+  height: 38px;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.reevalBtn {
+  background-color: #ffffff;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.reevalBtn:hover {
+  background-color: #f8fafc;
+}
+
+.approveBtn {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+}
+
+.approveBtn:hover {
+  background-color: #1d4ed8;
+}
+
+@media (max-width: 640px) {
+  .calculatorHeader {
+    grid-template-columns: 1fr;
+  }
+  .factorCard {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sliderControl {
+    width: 100%;
+  }
+}

@@ -1,0 +1,52 @@
+.container {
+  margin-bottom: 32px;
+  width: 100%;
+}
+
+.header {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.heading {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+  font-family: var(--font-display, inherit);
+  margin: 0 0 4px 0;
+}
+
+.subheading {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+}
+
+.carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* Firefox */
+  padding-bottom: 12px;
+  margin: 0 -8px;
+  padding: 8px;
+}
+
+.carousel::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.slide {
+  flex: 0 0 320px;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 640px) {
+  .slide {
+    flex: 0 0 280px;
+  }
+}

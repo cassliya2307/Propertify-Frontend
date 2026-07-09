@@ -1,0 +1,145 @@
+.container {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  background-color: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.05));
+}
+
+.formPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.select, .input, .textarea {
+  border: 1px solid var(--color-border, #cbd5e1);
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: #0f172a;
+  outline: none;
+  background-color: #ffffff;
+  padding: 0 10px;
+}
+
+.select { height: 38px; cursor: pointer; }
+.input { height: 38px; }
+.textarea { padding: 10px; resize: vertical; }
+
+.select:focus, .input:focus, .textarea:focus {
+  border-color: #2563eb;
+}
+
+.btnRow {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.previewBtn, .draftBtn, .genBtn {
+  height: 38px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.previewBtn {
+  background-color: #ffffff;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.previewBtn:hover {
+  background-color: #f8fafc;
+}
+
+.draftBtn {
+  background-color: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.draftBtn:hover {
+  background-color: #e2e8f0;
+}
+
+.genBtn {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  flex-grow: 1;
+}
+
+.genBtn:hover {
+  background-color: #1d4ed8;
+}
+
+/* Preview Panel */
+.previewPanel {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.previewTitle {
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 6px;
+}
+
+.preContent {
+  font-size: 12px;
+  font-family: monospace;
+  color: #334155;
+  white-space: pre-wrap;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.emptyPreview {
+  font-size: 12.5px;
+  color: #64748b;
+  text-align: center;
+  margin: auto;
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}

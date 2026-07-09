@@ -1,0 +1,260 @@
+/* AuditLogTable.module.css — PROPERTYIFY Land Registry Portal */
+
+/* ─── Outer Wrapper ──────────────────────────────────────────────────────── */
+.tableWrapper {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+/* ─── Table Toolbar ──────────────────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f1f5f9;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.toolbarTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.toolbarSub {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* ─── Export Button ──────────────────────────────────────────────────────── */
+.exportBtn {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.exportBtn:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+/* ─── Scroll Container ───────────────────────────────────────────────────── */
+.scrollContainer {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ─── Table ──────────────────────────────────────────────────────────────── */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 860px;
+}
+
+/* ─── Table Head ─────────────────────────────────────────────────────────── */
+.table thead tr {
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.th {
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #64748b;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.th:first-child {
+  padding-left: 20px;
+}
+
+.th:last-child {
+  padding-right: 20px;
+}
+
+/* ─── Table Body ─────────────────────────────────────────────────────────── */
+.table tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+  transition: background 0.12s ease;
+}
+
+.table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.table tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* ─── Table Data Cell ────────────────────────────────────────────────────── */
+.td {
+  padding: 12px 16px;
+  color: #334155;
+  vertical-align: middle;
+  line-height: 1.4;
+}
+
+.td:first-child {
+  padding-left: 20px;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.td:last-child {
+  padding-right: 20px;
+}
+
+/* ─── Officer Name ───────────────────────────────────────────────────────── */
+.officerName {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 13px;
+}
+
+.officerRole {
+  font-size: 11px;
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+/* ─── Property Cell ──────────────────────────────────────────────────────── */
+.propCell {
+  font-weight: 600;
+  color: #0f172a;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── Value Change Cells ─────────────────────────────────────────────────── */
+.valueChange {
+  font-size: 12px;
+  color: #475569;
+  font-family: 'Courier New', Courier, monospace;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.valueEmpty {
+  color: #cbd5e1;
+  font-style: italic;
+  font-size: 12px;
+}
+
+/* ─── Timestamp ──────────────────────────────────────────────────────────── */
+.timestamp {
+  font-size: 12px;
+  color: #64748b;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Action Tag Base ────────────────────────────────────────────────────── */
+.actionTag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+/* Action Variants */
+.create {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.update {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.delete {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.approve {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.reject {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.view {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.export {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+/* ─── Category Tag ───────────────────────────────────────────────────────── */
+.categoryTag {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* ─── Empty State ────────────────────────────────────────────────────────── */
+.emptyState {
+  text-align: center;
+  padding: 40px 20px;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* ─── Pagination Row (optional footer) ──────────────────────────────────── */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  border-top: 1px solid #f1f5f9;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footerCount {
+  font-size: 12px;
+  color: #64748b;
+}

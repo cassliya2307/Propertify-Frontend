@@ -1,0 +1,213 @@
+/* TransferTimeline.module.css — PROPERTYIFY Land Registry Portal */
+
+/* ─── Outer Wrapper ──────────────────────────────────────────────────────── */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 4px 0;
+  position: relative;
+}
+
+/* ─── Participants Row (buyer, seller, etc.) ─────────────────────────────── */
+.participants {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.participant {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.participantLabel {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #94a3b8;
+}
+
+.participantName {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* ─── Single Timeline Step ───────────────────────────────────────────────── */
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  position: relative;
+}
+
+/* ─── Left Column: indicator + connector ─────────────────────────────────── */
+.indicatorCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 24px;
+}
+
+/* ─── Circle Indicator ───────────────────────────────────────────────────── */
+.circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* Completed — solid green */
+.circleCompleted {
+  background: #16a34a;
+  border: 2px solid #16a34a;
+}
+
+/* Active — blue outline, white fill */
+.circleActive {
+  background: #ffffff;
+  border: 2.5px solid #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Pending — gray outline */
+.circlePending {
+  background: #f1f5f9;
+  border: 2px solid #cbd5e1;
+}
+
+/* ─── Check / Dot inside circle ──────────────────────────────────────────── */
+.checkIcon {
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dotActive {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2563eb;
+}
+
+.dotPending {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+}
+
+/* ─── Vertical Connector Line ────────────────────────────────────────────── */
+.connector {
+  width: 2px;
+  flex: 1;
+  min-height: 28px;
+  margin: 2px 0;
+}
+
+.connectorCompleted {
+  background: #16a34a;
+}
+
+.connectorActive {
+  background: linear-gradient(to bottom, #2563eb 50%, #cbd5e1 100%);
+}
+
+.connectorPending {
+  background: #e2e8f0;
+}
+
+/* last step has no connector */
+.step:last-child .connector {
+  display: none;
+}
+
+/* ─── Step Content (right side) ──────────────────────────────────────────── */
+.content {
+  flex: 1;
+  padding-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.step:last-child .content {
+  padding-bottom: 4px;
+}
+
+.contentLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ─── Step Label ─────────────────────────────────────────────────────────── */
+.stepLabel {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.stepLabelPending {
+  color: #94a3b8;
+}
+
+/* ─── Step Date ──────────────────────────────────────────────────────────── */
+.stepDate {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.stepDateEmpty {
+  font-size: 12px;
+  color: #cbd5e1;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ─── Status Badge ───────────────────────────────────────────────────────── */
+.stepBadge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.badgeCompleted {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.badgeActive {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.badgePending {
+  background: #f1f5f9;
+  color: #64748b;
+}

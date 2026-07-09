@@ -1,0 +1,54 @@
+.container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 500;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  min-width: 280px;
+  max-width: 420px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  pointer-events: all;
+  animation: slideToast 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 1px solid transparent;
+}
+
+.info    { background: #0f172a; color: #f1f5f9; border-color: #1e293b; }
+.success { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+.error   { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+.warning { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+
+.message { flex: 1; line-height: 1.45; }
+
+.dismiss {
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0.65;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: opacity 150ms;
+  color: inherit;
+}
+.dismiss:hover { opacity: 1; }
+
+@keyframes slideToast {
+  from { transform: translateX(24px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}

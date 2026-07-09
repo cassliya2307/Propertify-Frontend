@@ -1,0 +1,75 @@
+import styles from './PropertyCard.module.css';
+
+export default function PropertyCard({ property, onSave, isSaved, onViewDetails, actions }) {
+  const {
+    id,
+    price,
+    title,
+    city,
+    state,
+    bedrooms,
+    bathrooms,
+    size,
+    trustScore,
+    status,
+    insuranceStatus,
+    images
+  } = property;
+
+  return (
+    <div className={styles.card}>
+      <div className={styles.imageWrapper}>
+        <img
+          src={images?.[0] || 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80'}
+          alt={title}
+          className={styles.image}
+          loading="lazy"
+        />
+        <div className={styles.badgeRow}>
+          <span className={`badge ${status === 'verified' ? 'badge-success' : 'badge-warning'}`}>
+            {status === 'verified' ? 'Verified' : 'Pending Verification'}
+          </span>
+          {insuranceStatus !== 'none' && (
+            <span className="badge badge-info">Insurance Available</span>
+          )}
+        </div>
+      </div>
+      
+      <div className={styles.content}>
+        <div className={styles.headerRow}>
+          <span className={styles.price}>₦{Number(price).toLocaleString()}</span>
+          <span className={styles.trustBadge}>Trust: {trustScore || 85}%</span>
+        </div>
+        
+        <h3 className={styles.title}>{title}</h3>
+        <p className={styles.location}>{city}, {state}</p>
+        
+        <div className={styles.specs}>
+          {bedrooms > 0 && <span>{bedrooms} Beds</span>}
+          {bathrooms > 0 && <span>{bathrooms} Baths</span>}
+          <span>{size}</span>
+        </div>
+        
+        <div className={styles.actionRow}>
+          {actions ? actions : (
+            <>
+              <button
+                className={`${styles.btn} ${styles.btnSave} ${isSaved ? styles.btnSaved : ''}`}
+                onClick={(e) => { e.stopPropagation(); onSave(id); }}
+                aria-label={isSaved ? 'Remove bookmark' : 'Bookmark property'}
+              >
+                {isSaved ? '❤ Saved' : '♡ Save'}
+              </button>
+              <button
+                className={`${styles.btn} ${styles.btnDetails}`}
+                onClick={() => onViewDetails(property)}
+              >
+                View Details
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

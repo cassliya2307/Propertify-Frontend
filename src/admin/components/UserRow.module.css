@@ -1,0 +1,208 @@
+.row {
+  transition: background-color 0.1s ease;
+}
+
+.row:hover {
+  background-color: #FAFAFA;
+}
+
+/* Name cell */
+.nameCell { min-width: 200px; }
+
+.nameBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+
+.nameBtn:hover .fullName {
+  color: #2D6A4F;
+  text-decoration: underline;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+
+.nameText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fullName {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111111;
+  transition: color 0.15s;
+  white-space: nowrap;
+}
+
+.userId {
+  font-size: 11px;
+  color: #A3A3A3;
+  font-family: 'Courier New', monospace;
+}
+
+/* Email */
+.emailCell { min-width: 200px; }
+
+.email {
+  font-size: 13px;
+  color: #525252;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.email:hover { color: #2D6A4F; }
+
+/* Phone */
+.phoneCell {
+  font-size: 13px;
+  color: #525252;
+  white-space: nowrap;
+  min-width: 140px;
+}
+
+/* Verified pill */
+.verifiedPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.yes {
+  background-color: #F0FDF4;
+  color: #16A34A;
+}
+
+.no {
+  background-color: #FFF7ED;
+  color: #EA580C;
+}
+
+/* Date cells */
+.dateCell {
+  font-size: 13px;
+  color: #525252;
+  white-space: nowrap;
+  min-width: 140px;
+}
+
+/* Actions */
+.actionsCell {
+  width: 60px;
+  text-align: center;
+  position: relative;
+}
+
+.actionBtn {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #525252;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.actionBtn:hover, .actionActive {
+  background-color: #F5F5F5;
+  border-color: #E5E5E5;
+  color: #2D6A4F;
+}
+
+.dropdownWrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdownMenu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 6px;
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7E6;
+  border-radius: 8px;
+  box-shadow: 0 10px 15px -3px rgba(20, 23, 26, 0.1), 0 4px 6px -2px rgba(20, 23, 26, 0.05);
+  z-index: 50;
+  min-width: 170px;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0;
+}
+
+.dropdownItem {
+  background: none;
+  border: none;
+  padding: 8px 16px;
+  font-size: 13px;
+  color: #5B6360;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  transition: all 0.15s;
+}
+
+.dropdownItem svg {
+  color: #8A908D;
+  transition: color 0.15s;
+  flex-shrink: 0;
+}
+
+.dropdownItem:hover {
+  background-color: #F6F7F6;
+  color: #14532D;
+}
+
+.dropdownItem:hover svg {
+  color: #14532D;
+}
+
+.dropdownItem.danger {
+  color: #DC2626;
+}
+
+.dropdownItem.danger svg {
+  color: #DC2626;
+}
+
+.dropdownItem.danger:hover {
+  background-color: #FEF2F2;
+  color: #DC2626;
+}
+
+.divider {
+  height: 1px;
+  background-color: #E5E7E6;
+  margin: 6px 0;
+}

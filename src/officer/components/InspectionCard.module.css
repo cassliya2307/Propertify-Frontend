@@ -1,0 +1,88 @@
+.card {
+  background-color: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.05));
+  display: flex;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.card:hover {
+  border-color: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md, 0 4px 6px -1px rgba(0,0,0,0.08));
+}
+
+.visual {
+  width: 100px;
+  background-color: #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 100%);
+}
+
+.marker {
+  font-size: 24px;
+}
+
+.gps {
+  font-size: 8px;
+  font-family: monospace;
+  position: absolute;
+  bottom: 4px;
+  background-color: rgba(15,23,42,0.8);
+  color: #ffffff;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-grow: 1;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.badge {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.badge_verified, .badge_completed { background-color: #d1fae5; color: #065f46; }
+.badge_pending { background-color: #fef3c7; color: #d97706; }
+
+.address {
+  font-size: 11.5px;
+  color: #64748b;
+  margin: 0;
+}
+
+.actionLink {
+  font-size: 11px;
+  font-weight: 700;
+  color: #2563eb;
+  margin-top: 4px;
+}

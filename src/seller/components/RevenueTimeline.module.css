@@ -1,0 +1,106 @@
+.container {
+  background-color: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.05));
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 4px 0;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0 0 24px 0;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  display: flex;
+  gap: 16px;
+}
+
+.marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1.5px currentColor;
+}
+
+.creditDot {
+  color: #10b981;
+  background-color: #10b981;
+}
+
+.debitDot {
+  color: #ef4444;
+  background-color: #ef4444;
+}
+
+.line {
+  width: 2px;
+  flex-grow: 1;
+  background-color: #e2e8f0;
+  margin: 4px 0;
+}
+
+.content {
+  padding-bottom: 24px;
+  flex-grow: 1;
+}
+
+.item:last-child .content {
+  padding-bottom: 0;
+}
+
+.textRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.desc {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: #0f172a;
+}
+
+.amount {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.creditText {
+  color: #059669;
+}
+
+.debitText {
+  color: #dc2626;
+}
+
+.metaRow {
+  display: flex;
+  gap: 6px;
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 500;
+}

@@ -1,0 +1,81 @@
+.card {
+  background-color: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.05));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.idLabel {
+  font-size: 9.5px;
+  font-family: monospace;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 2px 0 0 0;
+}
+
+.status {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2.5px 6.5px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.submitted { background-color: #eff6ff; color: #1e40af; }
+.pending { background-color: #fffbeb; color: #b45309; }
+.approved { background-color: #d1fae5; color: #065f46; }
+.rejected { background-color: #fee2e2; color: #991b1b; }
+.returned { background-color: #f1f5f9; color: #475569; }
+
+.progressSection {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progressMeta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.track {
+  height: 6px;
+  background-color: #f1f5f9;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  background-color: #2563eb;
+  transition: width 0.3s ease;
+  border-radius: 99px;
+}
+
+.footer {
+  font-size: 11px;
+  color: #64748b;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 10px;
+}

@@ -1,0 +1,717 @@
+/* StatCard styles */
+.statCard {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.statInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.statLabel {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #8A908D;
+  letter-spacing: 0.05em;
+}
+
+.statVal {
+  font-size: 20px;
+  font-weight: 750;
+  color: #14171A;
+}
+
+.statTrend {
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.trend_green { color: #15803D; }
+.trend_orange { color: #C2410C; }
+.trend_red { color: #B91C1C; }
+
+.statIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background-color: var(--color-bg-muted);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Timeline styles */
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.timelineItem {
+  position: relative;
+  padding-left: 20px;
+  padding-bottom: 16px;
+}
+
+.timelineItem:last-child {
+  padding-bottom: 0;
+}
+
+.timelineItem::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 6px;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--color-border);
+}
+
+.timelineItem:last-child::before {
+  display: none;
+}
+
+.timelineDot {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+}
+
+.timelineContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.timelineHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.timelineTitle {
+  font-size: 13px;
+  color: #14171A;
+}
+
+.timelineTime {
+  font-size: 10px;
+  color: #8A908D;
+}
+
+.timelineDesc {
+  font-size: 12px;
+  color: #5B6360;
+  margin: 0;
+}
+
+/* TaskList styles */
+.taskList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.taskItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.taskCheckbox {
+  margin-top: 3px;
+  accent-color: var(--color-primary);
+}
+
+.taskMeta {
+  display: flex;
+  flex-direction: column;
+}
+
+.taskText {
+  font-size: 13px;
+  color: #14171A;
+}
+
+.taskCompleted {
+  text-decoration: line-through;
+  color: #8A908D;
+}
+
+.taskDeadline {
+  font-size: 10.5px;
+  color: #C2410C;
+}
+
+/* Calendar styles */
+.calendarWidget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.calHeader {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 8px;
+}
+
+.calHeader strong {
+  font-size: 13px;
+  color: #14171A;
+}
+
+.calList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.calEvent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.calBadgeDate {
+  width: 44px;
+  height: 44px;
+  background-color: var(--color-bg-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.calDay {
+  font-size: 14px;
+  font-weight: 750;
+  color: #14171A;
+}
+
+.calMonth {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-transform: uppercase;
+}
+
+.calMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.calTitle {
+  font-size: 13px;
+  color: #14171A;
+}
+
+.calSub {
+  font-size: 11px;
+  color: #8A908D;
+}
+
+/* Notification styles */
+.notificationWidget {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.alertItem {
+  padding: 10px 14px;
+  border-radius: 6px;
+  border-left: 3px solid;
+}
+
+.alert_info { background-color: #EFF6FF; border-color: #1D4ED8; color: #1E3A8A; }
+.alert_warning { background-color: #FFF7ED; border-color: #EA580C; color: #7C2D12; }
+.alert_error { background-color: #FEF2F2; border-color: #DC2626; color: #7F1D1D; }
+
+.alertContent strong {
+  display: block;
+  font-size: 12.5px;
+}
+
+.alertContent p {
+  font-size: 12px;
+  margin: 2px 0 0 0;
+}
+
+/* Radial / PerformanceCard styles */
+.performanceCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.radialContainer {
+  width: 72px;
+  height: 72px;
+}
+
+.radialSvg {
+  transform: rotate(-90deg);
+}
+
+.radialBg {
+  fill: none;
+  stroke: #F3F4F6;
+  stroke-width: 8;
+}
+
+.radialFill {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.radialText {
+  transform: rotate(90deg);
+  transform-origin: center;
+  font-size: 16px;
+  font-weight: 750;
+  fill: #14171A;
+}
+
+.performanceMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.performanceMeta strong {
+  font-size: 14px;
+  color: #14171A;
+}
+
+.performanceMeta p {
+  font-size: 12px;
+  color: #8A908D;
+  margin: 0;
+}
+
+/* QuickActions styles */
+.quickActionsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.actionBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px;
+  background-color: var(--color-bg-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  gap: 6px;
+}
+
+.actionBtn:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface);
+}
+
+.actionIcon {
+  color: var(--color-primary);
+}
+
+.actionLabel {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #5B6360;
+  text-align: center;
+}
+
+/* MapCard styles */
+.mapCard {
+  background-color: var(--color-bg-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mapHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.mapHeader strong { color: #14171A; }
+.mapStatus { color: var(--color-primary); font-weight: 700; }
+
+.mapBody {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--color-surface);
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.radarContainer {
+  width: 40px;
+  height: 40px;
+  background-color: #E7F0EA;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radarRing {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--color-primary);
+  border-radius: 50%;
+  opacity: 0.3;
+}
+
+.radarPoint {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+}
+
+.mapMeta {
+  display: flex;
+  flex-direction: column;
+}
+
+.mapMeta strong { font-size: 12.5px; color: #14171A; }
+.coords { font-size: 11px; font-family: monospace; color: #8A908D; }
+
+/* ChartCard styles */
+.chartCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chartTitle {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #14171A;
+  margin: 0;
+}
+
+.chartContainer {
+  display: flex;
+  align-items: flex-end;
+  height: 120px;
+  gap: 16px;
+  border-bottom: 1.5px solid var(--color-border);
+  padding-bottom: 4px;
+}
+
+.chartColumn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.chartBarWrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.chartBar {
+  width: 100%;
+  background-color: var(--color-primary);
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+  transition: height 0.3s ease-out;
+}
+
+.chartLabel {
+  font-size: 10px;
+  color: #8A908D;
+}
+
+/* RecentActivity styles */
+.recentActivity {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.logRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--color-bg-muted);
+  padding-bottom: 8px;
+}
+
+.logRow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.logMeta {
+  display: flex;
+  flex-direction: column;
+}
+
+.logMeta strong { font-size: 13px; color: #14171A; }
+.logMeta span { font-size: 11px; color: #8A908D; }
+.logTime { font-size: 10.5px; color: #8A908D; }
+
+/* ProgressTracker styles */
+.progressTracker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  padding: 10px 0;
+}
+
+.stepNode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 1;
+}
+
+.stepDot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #F3F4F6;
+  border: 1px solid var(--color-border);
+  font-size: 11px;
+  font-weight: 750;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8A908D;
+}
+
+.stepActive {
+  background-color: var(--color-bg-muted);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.stepCompleted {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.stepLabel {
+  font-size: 10.5px;
+  color: #5B6360;
+  text-align: center;
+}
+
+/* MessagePanel styles */
+.messagePanel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.threadsList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.threadItem {
+  background-color: var(--color-bg-muted);
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.threadItem strong {
+  display: block;
+  font-size: 12px;
+  color: #14171A;
+}
+
+.threadItem p {
+  font-size: 11.5px;
+  color: #5B6360;
+  margin: 2px 0 0 0;
+}
+
+.messageForm {
+  display: flex;
+  gap: 8px;
+}
+
+.messageInput {
+  flex-grow: 1;
+  height: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 0 10px;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.messageInput:focus { border-color: var(--color-primary); }
+
+.messageSend {
+  height: 32px;
+  padding: 0 12px;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/* DocumentSummary styles */
+.docSummary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.docItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.docIcon {
+  width: 32px;
+  height: 32px;
+  background-color: var(--color-bg-muted);
+  border-radius: 6px;
+  color: #5B6360;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.docMeta {
+  display: flex;
+  flex-direction: column;
+}
+
+.docMeta strong { font-size: 12.5px; color: #14171A; }
+.docMeta span { font-size: 11px; color: #8A908D; }
+
+/* RiskIndicator styles */
+.riskCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.riskHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.riskHeader strong { font-size: 13px; color: #14171A; }
+
+.riskLevel {
+  font-size: 9.5px;
+  font-weight: 750;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.riskLow { background-color: #EBF7F2; color: var(--color-primary); }
+.riskMed { background-color: #FFF7ED; color: #C2410C; }
+.riskHigh { background-color: #FEF2F2; color: #B91C1C; }
+
+.riskBarContainer {
+  height: 8px;
+  background-color: #F3F4F6;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.riskBarFill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.riskSub {
+  font-size: 11px;
+  color: #8A908D;
+  margin: 0;
+}
+
+/* WorkflowCard styles */
+.workflowCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.workflowCard strong { font-size: 13px; color: #14171A; }
+.workflowCard p { font-size: 12px; color: #5B6360; margin: 0; }
+
+.workflowActionRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.workflowStepLabel {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.workflowBtn {
+  height: 28px;
+  padding: 0 10px;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 11px;
+  cursor: pointer;
+}

@@ -1,11 +1,30 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext.jsx';
 import styles from './TopBar.module.css';
 
 function TopBar({ onToggleSidebar, onToggleMobileMenu, sidebarCollapsed }) {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
   const [showNotifications, setShowNotifications] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const notifRef = useRef(null);
+  const userMenuRef = useRef(null);
+
+  // Close dropdowns on outside click
+  useEffect(() => {
+    function handleOutsideClick(e) {
+      if (notifRef.current && !notifRef.current.contains(e.target)) setShowNotifications(false);
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target)) setShowUserMenu(false);
+    }
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, []);
+
+  const handleLogout = async () => {
+    await logout();
+    navigate('/', { replace: true });
+  };
 
   const notifications = [
     { id: 1, text: 'New verification request from John Doe', time: '5 min ago', unread: true },
@@ -71,7 +90,7 @@ function TopBar({ onToggleSidebar, onToggleMobileMenu, sidebarCollapsed }) {
         <span className={styles.date}>{today}</span>
 
         {/* Notifications */}
-        <div className={styles.dropdown}>
+        <div className={styles.dropdown} ref={notifRef}>
           <button
             className={styles.iconBtn}
             onClick={() => setShowNotifications(!showNotifications)}
@@ -115,7 +134,7 @@ function TopBar({ onToggleSidebar, onToggleMobileMenu, sidebarCollapsed }) {
         </button>
 
         {/* User menu */}
-        <div className={styles.dropdown}>
+        <div className={styles.dropdown} ref={userMenuRef}>
           <button
             className={styles.userBtn}
             onClick={() => setShowUserMenu(!showUserMenu)}
@@ -150,7 +169,7 @@ function TopBar({ onToggleSidebar, onToggleMobileMenu, sidebarCollapsed }) {
                 Settings
               </button>
               <div className={styles.dropdownDivider} />
-              <button className={styles.dropdownItem}>
+              <button className={styles.dropdownItem} onClick={handleLogout}>
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
                   <polyline points="16 17 21 12 16 7"/>

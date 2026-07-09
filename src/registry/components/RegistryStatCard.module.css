@@ -1,0 +1,108 @@
+/* RegistryStatCard.module.css — PROPERTYIFY Land Registry Portal */
+
+/* ─── Card Shell ─────────────────────────────────────────────────────────── */
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  padding: 20px 24px;
+  transition: all 0.2s ease;
+  cursor: default;
+}
+
+.card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+/* ─── Top Row ─────────────────────────────────────────────────────────────── */
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+/* ─── Title Text ─────────────────────────────────────────────────────────── */
+.titleText {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #94a3b8;
+  line-height: 1.4;
+  padding-right: 8px;
+}
+
+/* ─── Icon Box ───────────────────────────────────────────────────────────── */
+.iconBox {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ─── Color Variants for Icon Box ────────────────────────────────────────── */
+.iconBox.blue {
+  background: #eff6ff;
+}
+
+.iconBox.green {
+  background: #f0fdf4;
+}
+
+.iconBox.orange {
+  background: #fffbeb;
+}
+
+.iconBox.red {
+  background: #fef2f2;
+}
+
+/* ─── Value ──────────────────────────────────────────────────────────────── */
+.value {
+  font-size: 32px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+/* ─── Bottom Row ─────────────────────────────────────────────────────────── */
+.bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ─── Subtitle ───────────────────────────────────────────────────────────── */
+.subtitle {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+/* ─── Trend Badge ────────────────────────────────────────────────────────── */
+.trend {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.trendUp {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.trendDown {
+  background: #fee2e2;
+  color: #991b1b;
+}

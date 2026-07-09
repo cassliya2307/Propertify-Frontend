@@ -1,0 +1,98 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7E6;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.cardTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: #14171A;
+  margin: 0 0 16px 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #5B6360;
+}
+
+.field input, .field textarea {
+  width: 100%;
+  border: 1px solid #E5E7E6;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 13.5px;
+  outline: none;
+  font-family: inherit;
+}
+
+.field input:focus, .field textarea:focus {
+  border-color: #14532D;
+}
+
+.submitBtn {
+  height: 38px;
+  padding: 0 16px;
+  background-color: #14532D;
+  color: #FFFFFF;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background-color 0.15s;
+}
+
+.submitBtn:hover {
+  background-color: #0F3D22;
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.faqItem strong {
+  display: block;
+  font-size: 13.5px;
+  color: #14171A;
+  margin-bottom: 4px;
+}
+
+.faqItem p {
+  font-size: 13px;
+  color: #5B6360;
+  margin: 0;
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+}

@@ -17,7 +17,7 @@
 }
 
 /* Status colors */
-.verified, .active, .completed, .issued {
+.verified, .active, .completed, .issued, .approved {
   background-color: #F0FDF4;
   color: #16A34A;
 }
@@ -25,6 +25,16 @@
 .pending, .inreview {
   background-color: #FFF7ED;
   color: #EA580C;
+}
+
+.assigned {
+  background-color: #EFF6FF;
+  color: #2563EB;
+}
+
+.inprogress {
+  background-color: #F0FDF4;
+  color: #0891B2;
 }
 
 .rejected {

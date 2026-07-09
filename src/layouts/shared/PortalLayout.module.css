@@ -1,0 +1,42 @@
+/* PortalLayout.module.css — shared layout shell for all role portals */
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--color-bg, #f8fafc);
+}
+
+.mainWrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 260px;
+  transition: margin-left 0.3s ease;
+  min-width: 0;
+}
+
+.mainWrapper.expanded {
+  margin-left: 72px;
+}
+
+.content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+@media (max-width: 1024px) {
+  .mainWrapper {
+    margin-left: 0;
+  }
+
+  .mainWrapper.expanded {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: 16px;
+  }
+}

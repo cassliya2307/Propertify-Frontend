@@ -1,0 +1,131 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111111;
+  margin: 0 0 4px 0;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #5B6360;
+  margin: 0;
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.widgetsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7E6;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cardTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: #14171A;
+  margin: 0;
+}
+
+.desc {
+  font-size: 13px;
+  color: #5B6360;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.gpsPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #FAFBFB;
+  border: 1px dashed #D1D5DB;
+  border-radius: 8px;
+  padding: 16px;
+  align-items: center;
+}
+
+.checkinBtn {
+  height: 38px;
+  padding: 0 16px;
+  background-color: #14532D;
+  color: #FFFFFF;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background-color 0.15s;
+}
+
+.checkinBtn:hover {
+  background-color: #0F3D22;
+}
+
+.gpsStatus {
+  font-size: 12px;
+  font-family: monospace;
+  color: #14532D;
+  text-align: center;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.listItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #F6F7F6;
+  padding-bottom: 12px;
+}
+
+.listItem:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.sub {
+  display: block;
+  font-size: 11px;
+  color: #8A908D;
+  margin-top: 2px;
+}
+
+.badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.badge_checked-in { background-color: #EBF7F2; color: #14532D; }
+.badge_assigned { background-color: #FFF7ED; color: #C2410C; }
+
+@media (max-width: 640px) {
+  .widgetsGrid { grid-template-columns: 1fr; }
+}

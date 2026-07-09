@@ -1,0 +1,25 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.admin {
+  background-color: #EFF6FF;
+  color: #1D4ED8;
+}
+
+.officer {
+  background-color: #FAF5FF;
+  color: #7C3AED;
+}
+
+.customer {
+  background-color: #F5F5F5;
+  color: #525252;
+}

@@ -1,0 +1,143 @@
+.wrapper {
+  background-color: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 12px;
+  overflow-x: auto;
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.05));
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th {
+  padding: 12px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.table td {
+  padding: 16px 18px;
+  font-size: 13.5px;
+  color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.row:last-child td {
+  border-bottom: none;
+}
+
+.row:hover td {
+  background-color: #f8fafc;
+}
+
+.propName {
+  display: block;
+  font-size: 13.5px;
+  color: #0f172a;
+}
+
+.idLabel {
+  font-size: 10px;
+  color: #94a3b8;
+  font-family: monospace;
+}
+
+.buyerName {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.scoreVal {
+  color: #0f172a;
+}
+
+.amount {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.statusBadge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.status_pending { background-color: #fef3c7; color: #d97706; }
+.status_accepted { background-color: #d1fae5; color: #059669; }
+.status_rejected { background-color: #fef2f2; color: #dc2626; }
+.status_countered { background-color: #dbeafe; color: #2563eb; }
+
+.actions {
+  display: inline-flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.acceptBtn, .rejectBtn, .counterBtn {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.acceptBtn {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+}
+
+.acceptBtn:hover {
+  background-color: #1d4ed8;
+}
+
+.rejectBtn {
+  background-color: #ffffff;
+  color: #dc2626;
+  border: 1px solid #fee2e2;
+}
+
+.rejectBtn:hover {
+  background-color: #fef2f2;
+}
+
+.counterBtn {
+  background-color: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.counterBtn:hover {
+  background-color: #f8fafc;
+}
+
+.statusClosed {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.empty {
+  font-size: 13.5px;
+  color: #64748b;
+  text-align: center;
+  padding: 40px 0;
+  background-color: #ffffff;
+  border: 1px dashed #e2e8f0;
+  border-radius: 12px;
+}
