@@ -1,0 +1,1 @@
+import{c as e}from"./index-Dk5qbOLS.js";const s={list:async r=>e.get("/api/v1/reports",{params:r}),getById:async r=>e.get(`/api/v1/reports/${r}`),generate:async r=>e.post("/api/v1/reports",{body:r})};export{s as r};

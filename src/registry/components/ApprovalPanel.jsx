@@ -1,4 +1,4 @@
-// ApprovalPanel.jsx — PROPERTYIFY Land Registry Portal
+// ApprovalPanel.jsx — PROPERTIFY Land Registry Portal
 import React, { useState } from 'react';
 import styles from './ApprovalPanel.module.css';
 

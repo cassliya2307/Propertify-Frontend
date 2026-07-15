@@ -38,7 +38,7 @@ function InitiateEscrowModal({ onClose, onSave }) {
     setPropertyId(nextPropId);
     const p = properties.find(item => item.id === nextPropId);
     if (p) {
-      setAmount(Math.floor(p.price * 0.1).toString());
+      setAmount(Math.floor((p.estimatedValue ?? p.price ?? 0) * 0.1).toString());
     }
   };
 

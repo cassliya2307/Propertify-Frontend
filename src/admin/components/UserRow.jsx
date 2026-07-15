@@ -69,6 +69,15 @@ function UserRow({ user, onView, onEdit, onDelete, onDeactivate, onResetPassword
       {/* Role */}
       <td><RoleBadge role={user.role} /></td>
 
+      {/* Profile */}
+      <td className={styles.profileCell}>
+        {user.profileType ? (
+           <span className={styles.profilePill}>{user.profileType}</span>
+        ) : (
+           <span className={styles.profileEmpty}>—</span>
+        )}
+      </td>
+
       {/* Status */}
       <td><StatusBadge status={user.status} /></td>
 

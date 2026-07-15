@@ -13,19 +13,17 @@ export const STORAGE_KEYS = {
 };
 
 // ── API ───────────────────────────────────────────────────────────────────────
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api/v1';
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 export const API_TIMEOUT  = 15000;
 
 // ── User roles ────────────────────────────────────────────────────────────────
 export const ROLES = {
-  ADMIN:     'admin',
-  OFFICER:   'officer',
-  INSPECTOR: 'inspector',
-  LAWYER:    'lawyer',
-  REGISTRY:  'registry',
-  BUYER:     'buyer',
-  SELLER:    'seller',
-  CUSTOMER:  'customer',
+  ADMIN:     'ADMINISTRATOR',
+  OFFICER:   'VERIFICATION_OFFICER',
+  INSPECTOR: 'INSPECTOR',
+  LAWYER:    'LEGAL_OFFICER',
+  REGISTRY:  'LAND_REGISTRY_OFFICER',
+  PROPERTY_OWNER: 'PROPERTY_OWNER',
 };
 
 // ── Role display labels ───────────────────────────────────────────────────────
@@ -35,9 +33,7 @@ export const ROLE_LABELS = {
   [ROLES.INSPECTOR]: 'Site Inspector',
   [ROLES.LAWYER]:    'Legal Counsel',
   [ROLES.REGISTRY]:  'Registry Officer',
-  [ROLES.BUYER]:     'Buyer',
-  [ROLES.SELLER]:    'Seller',
-  [ROLES.CUSTOMER]:  'Customer',
+  [ROLES.PROPERTY_OWNER]: 'Property Owner',
 };
 
 // ── Role badge color variants ─────────────────────────────────────────────────
@@ -47,9 +43,7 @@ export const ROLE_VARIANTS = {
   [ROLES.INSPECTOR]: 'inspector',
   [ROLES.LAWYER]:    'lawyer',
   [ROLES.REGISTRY]:  'registry',
-  [ROLES.BUYER]:     'buyer',
-  [ROLES.SELLER]:    'seller',
-  [ROLES.CUSTOMER]:  'default',
+  [ROLES.PROPERTY_OWNER]: 'default',
 };
 
 // ── Where each role lands after login ─────────────────────────────────────────
@@ -59,9 +53,7 @@ export const ROLE_HOME = {
   [ROLES.INSPECTOR]: '/inspector',
   [ROLES.LAWYER]:    '/lawyer',
   [ROLES.REGISTRY]:  '/registry',
-  [ROLES.BUYER]:     '/buyer',
-  [ROLES.SELLER]:    '/seller',
-  [ROLES.CUSTOMER]:  '/dashboard',
+  [ROLES.PROPERTY_OWNER]: '/dashboard',
 };
 
 // ── Pagination ────────────────────────────────────────────────────────────────

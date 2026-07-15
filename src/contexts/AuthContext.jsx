@@ -19,8 +19,6 @@ const AuthContext = createContext(null);
 // ── Provider ──────────────────────────────────────────────────────────────────
 export function AuthProvider({ children }) {
   const [user,      setUser]      = useState(null);
-  // isLoading = true until the stored session is hydrated — prevents
-  // ProtectedRoute from redirecting before we've read localStorage.
   const [isLoading, setIsLoading] = useState(true);
 
   const persistUser = useCallback((userData) => {
@@ -32,7 +30,6 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
-  // Hydrate on mount
   useEffect(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEYS.AUTH_USER);
@@ -44,12 +41,23 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
-  // Listen for token-expiry events fired by httpClient
   useEffect(() => {
     const handler = () => persistUser(null);
     window.addEventListener('auth:logout', handler);
     return () => window.removeEventListener('auth:logout', handler);
   }, [persistUser]);
+
+  const mapBackendUser = (u) => ({
+    id: u.id,
+    name: u.name || u.fullName || '',
+    email: u.email,
+    phone: u.phoneNumber || u.phone,
+    roles: u.roles || (u.role ? [u.role] : []),
+    profileType: u.profileType || 'NONE',
+    status: u.status || 'ACTIVE',
+    emailVerified: u.emailVerified || u.verified || false,
+    avatar: u.avatar || null,
+  });
 
   // ── Actions ─────────────────────────────────────────────────────────────────
   const login = useCallback(async (email, password) => {
@@ -57,22 +65,33 @@ export function AuthProvider({ children }) {
     try {
       const res = await authService.login(email, password);
       if (res.success && res.data) {
-        const u = res.data.user;
-        const userObj = {
-          id: u.id,
-          name: u.name,
-          email: u.email,
-          phone: u.phone,
-          role: u.role,
-          verified: u.verified || false,
-          avatar: u.avatar || null,
-        };
+        const u = res.data.user || res.data;
+        const userObj = mapBackendUser(u);
         persistUser(userObj);
-        return { success: true, redirectTo: ROLE_HOME[u.role] || '/dashboard' };
+
+        // Routing logic based on roles and profileType
+        let redirectTo = '/dashboard';
+        if (userObj.roles.includes('ADMINISTRATOR')) redirectTo = '/admin';
+        else if (userObj.roles.includes('VERIFICATION_OFFICER')) redirectTo = '/officer';
+        else if (userObj.roles.includes('INSPECTOR')) redirectTo = '/inspector';
+        else if (userObj.roles.includes('LEGAL_OFFICER')) redirectTo = '/lawyer';
+        else if (userObj.roles.includes('LAND_REGISTRY_OFFICER')) redirectTo = '/registry';
+        else if (userObj.roles.includes('PROPERTY_OWNER')) {
+          if (userObj.profileType === 'NONE') redirectTo = '/onboarding';
+          else if (userObj.profileType === 'BUYER') redirectTo = '/buyer';
+          else if (userObj.profileType === 'SELLER') redirectTo = '/seller';
+          else {
+            const lastWorkspace = localStorage.getItem('lastWorkspace');
+            redirectTo = lastWorkspace || '/buyer'; // default BOTH
+          }
+        }
+        return { success: true, redirectTo };
       }
       return { success: false, error: res.message || 'Invalid email or password.' };
     } catch (err) {
-      return { success: false, error: err.message };
+      let msg = err.message;
+      if (err.data && typeof err.data === 'object') msg = Object.values(err.data).join(', ');
+      return { success: false, error: msg };
     } finally {
       setIsLoading(false);
     }
@@ -83,81 +102,84 @@ export function AuthProvider({ children }) {
     try {
       const res = await authService.register({
         email:       userData.email,
-        fullName:    userData.fullName,
-        phone:       userData.phone,
-        accountType: userData.accountType,
+        firstName:   userData.firstName,
+        lastName:    userData.lastName,
+        phoneNumber: userData.phoneNumber,
         password:    userData.password,
       });
       if (res.success && res.data) {
-        const u = res.data.user;
-        const userObj = {
-          id: u.id,
-          name: u.name || userData.fullName,
-          email: u.email || userData.email,
-          phone: u.phone || userData.phone,
-          role: u.role,
-          verified: u.verified || false,
-          avatar: u.avatar || null,
-        };
-        persistUser(userObj);
+        // Do NOT persistUser here. Registration does not return a JWT token.
+        // The user must log in to get a token and become authenticated.
         return { success: true };
       }
       return { success: false, error: res.message || 'Registration failed.' };
     } catch (err) {
-      return { success: false, error: err.message };
+      let msg = err.message;
+      if (err.data && typeof err.data === 'object') msg = Object.values(err.data).join(', ');
+      return { success: false, error: msg };
     } finally {
       setIsLoading(false);
     }
-  }, [persistUser]);
+  }, [login]);
 
   const logout = useCallback(async () => {
     await authService.logout();
     persistUser(null);
   }, [persistUser]);
 
-  const verifyEmail = useCallback(async (code) => {
+  const verifyEmail = useCallback(async (token) => {
     setIsLoading(true);
     try {
-      const res = await authService.verifyEmail(code);
+      const res = await authService.verifyEmail(token);
       if (res.success) {
-        const updated = { ...user, verified: true };
+        const updated = { ...user, emailVerified: true };
         persistUser(updated);
         if (user?.id) {
-          mockDb.users.update(user.id, { verified: true });
+          mockDb.users.update(user.id, { emailVerified: true, verified: true });
         }
         return { success: true };
       }
-      return { success: false, error: res.message || 'Invalid verification code.' };
+      return { success: false, error: res.message || 'Invalid verification token.' };
     } catch (err) {
-      return { success: false, error: err.message };
+      let msg = err.message;
+      if (err.data && typeof err.data === 'object') msg = Object.values(err.data).join(', ');
+      return { success: false, error: msg };
     } finally {
       setIsLoading(false);
     }
   }, [user, persistUser]);
 
   const refreshUser = useCallback(async () => {
-    // Called after profile updates to sync local state
-    // In production: const updated = await authApi.me(); persistUser(updated);
-    const stored = localStorage.getItem(STORAGE_KEYS.AUTH_USER);
-    if (stored) setUser(JSON.parse(stored));
-  }, []);
+    try {
+      const res = await authService.getMe();
+      if (res.success && res.data) {
+        persistUser(mapBackendUser(res.data));
+      }
+    } catch (e) {
+      console.error('Failed to refresh user', e);
+    }
+  }, [persistUser]);
 
   // ── Derived role helpers ─────────────────────────────────────────────────────
-  const role            = user?.role ?? null;
+  const roles           = user?.roles || [];
+  const profileType     = user?.profileType ?? 'NONE';
   const isAuthenticated = !!user;
-  const isAdmin         = role === ROLES.ADMIN;
-  const isOfficer       = role === ROLES.OFFICER || role === ROLES.ADMIN;
-  const isInspector     = role === ROLES.INSPECTOR;
-  const isLawyer        = role === ROLES.LAWYER;
-  const isRegistry      = role === ROLES.REGISTRY;
-  const isBuyer         = role === ROLES.BUYER;
-  const isSeller        = role === ROLES.SELLER;
+  
+  const isAdmin         = roles.includes('ADMINISTRATOR');
+  const isOfficer       = roles.includes('VERIFICATION_OFFICER') || isAdmin;
+  const isInspector     = roles.includes('INSPECTOR') || isAdmin;
+  const isLawyer        = roles.includes('LEGAL_OFFICER') || isAdmin;
+  const isRegistry      = roles.includes('LAND_REGISTRY_OFFICER') || isAdmin;
+  
+  // Buyer/Seller checks based on PROPERTY_OWNER role AND profileType
+  const isBuyer         = (roles.includes('PROPERTY_OWNER') && (profileType === 'BUYER' || profileType === 'BOTH')) || isAdmin;
+  const isSeller        = (roles.includes('PROPERTY_OWNER') && (profileType === 'SELLER' || profileType === 'BOTH')) || isAdmin;
 
-  const hasRole = useCallback((...roles) => roles.includes(role), [role]);
+  const hasRole = useCallback((...checkRoles) => checkRoles.some(r => roles.includes(r)), [roles]);
 
   const value = {
     user, isLoading, isAuthenticated,
-    role, isAdmin, isOfficer, isInspector, isLawyer, isRegistry, isBuyer, isSeller,
+    roles, profileType, isAdmin, isOfficer, isInspector, isLawyer, isRegistry, isBuyer, isSeller,
     hasRole,
     login, register, logout, verifyEmail, refreshUser,
   };
@@ -171,3 +193,4 @@ export function useAuth() {
   if (!ctx) throw new Error('useAuth must be used within AuthProvider');
   return ctx;
 }
+

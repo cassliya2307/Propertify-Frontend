@@ -20,6 +20,8 @@ import InsuranceCard from './components/InsuranceCard.jsx';
 import NotificationList from './components/NotificationList.jsx';
 import ActivityTimeline from './components/ActivityTimeline.jsx';
 import QuickActionCard from './components/QuickActionCard.jsx';
+import HeroPropertyCarousel from '../components/hero/HeroPropertyCarousel.jsx';
+import AnimatedCounter from '../components/ui/AnimatedCounter.jsx';
 
 import styles from './BuyerDashboard.module.css';
 
@@ -66,53 +68,56 @@ function BuyerDashboard() {
   useEffect(() => {
     async function loadDashboardData() {
       setIsLoading(true);
-      try {
-        // 1. Get properties
-        const propRes = await propertiesService.list({ limit: 4 });
-        if (propRes.success) setProperties(propRes.data || []);
 
-        // 2. Load favorites list
-        const storedFavs = JSON.parse(localStorage.getItem('propertify_buyer_favorites') || '[]');
-        setFavorites(storedFavs);
+      // Helper to safely extract arrays (handles both Paginated backend and Mock array returns)
+      const extractArray = (res) => {
+        if (!res?.success || !res?.data) return [];
+        const content = res.data.content || res.data;
+        return Array.isArray(content) ? content : [];
+      };
 
-        // 3. Get verifications
-        const verifRes = await verificationService.list();
-        if (verifRes.success) setVerifications(verifRes.data || []);
+      // 1. Get properties
+      const propRes = await propertiesService.list({ limit: 4 }).catch(e => ({ success: false }));
+      setProperties(extractArray(propRes));
 
-        // 4. Get escrows
-        const escrowRes = await paymentsService.listEscrows();
-        if (escrowRes.success) setEscrows(escrowRes.data || []);
+      // 2. Load favorites list
+      const storedFavs = JSON.parse(localStorage.getItem('propertify_buyer_favorites') || '[]');
+      setFavorites(Array.isArray(storedFavs) ? storedFavs : []);
 
-        // 5. Get insurance policies
-        const policyRes = await insuranceService.list();
-        if (policyRes.success) setPolicies(policyRes.data || []);
+      // 3. Get verifications
+      const verifRes = await verificationService.list().catch(e => ({ success: false }));
+      setVerifications(extractArray(verifRes));
 
-        // 6. Get activities
-        if (user?.id) {
-          const actRes = await usersService.getActivity(user.id);
-          if (actRes.success) {
-            const mapped = (actRes.data || []).map(act => ({
-              type: act.text.toLowerCase().includes('payment') ? 'payment' :
-                    act.text.toLowerCase().includes('verify') ? 'verify' :
-                    act.text.toLowerCase().includes('document') ? 'upload' :
-                    act.text.toLowerCase().includes('report') ? 'report' :
-                    act.text.toLowerCase().includes('saved') ? 'save' : 'view',
-              title: act.text,
-              time: act.time,
-              description: act.text
-            }));
-            setActivities(mapped);
-          }
-        }
+      // 4. Get escrows
+      const escrowRes = await paymentsService.listEscrows().catch(e => ({ success: false }));
+      setEscrows(extractArray(escrowRes));
 
-        // 7. Get notifications
-        const notifRes = await usersService.getNotifications();
-        if (notifRes.success) setNotifications(notifRes.data || []);
-      } catch (err) {
-        console.error('Error hydrating buyer dashboard:', err);
-      } finally {
-        setIsLoading(false);
+      // 5. Get insurance policies
+      const policyRes = await insuranceService.list ? await insuranceService.list().catch(e => ({ success: false })) : await insuranceService.getMyPolicies().catch(e => ({ success: false }));
+      setPolicies(extractArray(policyRes));
+
+      // 6. Get activities
+      if (user?.id) {
+        const actRes = await usersService.getActivity(user.id).catch(e => ({ success: false }));
+        const actArray = extractArray(actRes);
+        const mapped = actArray.map(act => ({
+          type: act.text?.toLowerCase().includes('payment') ? 'payment' :
+                act.text?.toLowerCase().includes('verify') ? 'verify' :
+                act.text?.toLowerCase().includes('document') ? 'upload' :
+                act.text?.toLowerCase().includes('report') ? 'report' :
+                act.text?.toLowerCase().includes('saved') ? 'save' : 'view',
+          title: act.text || 'Activity',
+          time: act.time || new Date().toISOString(),
+          description: act.text || 'System Activity'
+        }));
+        setActivities(mapped);
       }
+
+      // 7. Get notifications
+      const notifRes = await usersService.getNotifications().catch(e => ({ success: false }));
+      setNotifications(extractArray(notifRes));
+
+      setIsLoading(false);
     }
 
     loadDashboardData();
@@ -136,8 +141,11 @@ function BuyerDashboard() {
       if (res.success) {
         alert('Insurance policy renewed successfully!');
         // Refresh policies list
-        const policyRes = await insuranceService.list();
-        if (policyRes.success) setPolicies(policyRes.data || []);
+        const policyRes = await insuranceService.list().catch(e => ({ success: false }));
+        if (policyRes?.success && policyRes.data) {
+          const content = policyRes.data.content || policyRes.data;
+          setPolicies(Array.isArray(content) ? content : []);
+        }
       }
     } catch {
       alert('Failed to renew policy.');
@@ -181,26 +189,39 @@ function BuyerDashboard() {
         <div className={styles.metricsHud}>
           <div className={styles.hudMetric}>
             <span className={styles.hudLabel}>Bookmarked Assets</span>
-            <strong className={styles.hudValue}>{favoritesCount}</strong>
+            <strong className={styles.hudValue}>
+              <AnimatedCounter value={favoritesCount} />
+            </strong>
           </div>
           <div className={styles.hudMetric}>
             <span className={styles.hudLabel}>Under Verification</span>
-            <strong className={styles.hudValue}>{activeVerificationsCount}</strong>
+            <strong className={styles.hudValue}>
+              <AnimatedCounter value={activeVerificationsCount} />
+            </strong>
           </div>
           <div className={styles.hudMetric}>
             <span className={styles.hudLabel}>Active Acquisitions</span>
-            <strong className={styles.hudValue}>{activePurchaseRequestsCount}</strong>
+            <strong className={styles.hudValue}>
+              <AnimatedCounter value={activePurchaseRequestsCount} />
+            </strong>
           </div>
           <div className={styles.hudMetric}>
             <span className={styles.hudLabel}>Protected Escrow</span>
-            <strong className={styles.hudValue}>₦{escrowBalanceSum.toLocaleString()}</strong>
+            <strong className={styles.hudValue}>
+              <AnimatedCounter value={`₦${escrowBalanceSum}`} />
+            </strong>
           </div>
           <div className={styles.hudMetric}>
             <span className={styles.hudLabel}>Active Policies</span>
-            <strong className={styles.hudValue}>{insurancePoliciesCount}</strong>
+            <strong className={styles.hudValue}>
+              <AnimatedCounter value={insurancePoliciesCount} />
+            </strong>
           </div>
         </div>
       </section>
+
+      {/* PREMIUM PROPERTY CAROUSEL */}
+      <HeroPropertyCarousel />
 
       {/* DASHBOARD COCKPIT CONTENT */}
       <div className={styles.layoutGrid}>

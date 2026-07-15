@@ -123,7 +123,7 @@ function PropertyDrawer({ property, onClose, onEdit, onDelete, initialTab = 'ove
     style: 'currency',
     currency: 'NGN',
     maximumFractionDigits: 0
-  }).format(property.price);
+  }).format((property.estimatedValue ?? property.price ?? 0));
 
   const getDocByType = (type) => docs.find(d => d.type === type);
 

@@ -1,20 +1,32 @@
 import apiClient from './apiClient.js';
 
 export const trustScoreService = {
-  /** Fetch a list of all trust scores, optionally filtered by score or risk level */
+  /** Calculate trust score for a property */
+  calculate: async (payload) => {
+    return apiClient.post('/api/v1/trust-scores/calculate', { body: payload });
+  },
+
+  /** Get trust score by property ID */
+  getByPropertyId: async (propertyId) => {
+    return apiClient.get(`/api/v1/trust-scores/property/${propertyId}`);
+  },
+
+  /** Get trust score by verification ID */
+  getByVerificationId: async (verificationId) => {
+    return apiClient.get(`/api/v1/trust-scores/verification/${verificationId}`);
+  },
+
+  // ── Backward Compatibility Wrappers ──
   list: async (params) => {
-    return apiClient.get('/trust-scores', { params });
+    // Backend doesn't support list yet.
+    return { success: true, data: [], pagination: { total: 0 } };
   },
-
-  /** Fetch the trust score risk rating and detailed factor checklist for a property */
-  getById: async (propertyId) => {
-    return apiClient.get(`/trust-scores/${propertyId}`);
+  getById: async (id) => {
+    return apiClient.get(`/api/v1/trust-scores/property/${id}`);
   },
-
-  /** Recalculate trust score factors (Admin/System action) */
-  recalculate: async (propertyId) => {
-    return apiClient.post(`/trust-scores/${propertyId}/recalculate`);
-  },
+  recalculate: async (id) => {
+    return apiClient.post('/api/v1/trust-scores/calculate', { body: { propertyId: id } });
+  }
 };
 
 export default trustScoreService;

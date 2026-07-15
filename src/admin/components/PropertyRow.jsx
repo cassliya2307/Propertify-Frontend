@@ -37,7 +37,7 @@ function PropertyRow({ property, onView, onEdit, onAssignVerification, onViewDoc
     style: 'currency',
     currency: 'NGN',
     maximumFractionDigits: 0
-  }).format(property.price);
+  }).format((property.estimatedValue ?? property.price ?? 0));
 
   return (
     <tr className={styles.row}>
@@ -66,7 +66,7 @@ function PropertyRow({ property, onView, onEdit, onAssignVerification, onViewDoc
 
       {/* Address */}
       <td className={styles.addressCell}>
-        <span className={styles.address}>{property.address}</span>
+        <span className={styles.address}>{(property.streetAddress || property.address)}</span>
       </td>
 
       {/* Owner */}

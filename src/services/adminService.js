@@ -3,22 +3,26 @@ import apiClient from './apiClient.js';
 export const adminService = {
   /** Fetch global platform configurations */
   getSettings: async () => {
-    return apiClient.get('/admin/settings');
+    return apiClient.get('/api/v1/admin/configs');
   },
 
   /** Update system settings and fees schedules */
   updateSettings: async (payload) => {
-    return apiClient.put('/admin/settings', { body: payload });
+    const promises = Object.entries(payload).map(([key, value]) => 
+      apiClient.put(`/api/v1/admin/configs/${key}`, { body: { value: String(value) } })
+    );
+    await Promise.all(promises);
+    return { success: true, message: 'System settings updated.' };
   },
 
   /** Fetch global security and user modification log logs */
   getAuditLogs: async (params) => {
-    return apiClient.get('/admin/audit-logs', { params });
+    return apiClient.get('/api/v1/admin/audit-logs', { params });
   },
 
   /** Fetch pre-compiled statistics for rendering charts and dashboards */
   getDashboardStats: async () => {
-    return apiClient.get('/admin/dashboard-stats');
+    return apiClient.get('/api/v1/admin/dashboard/stats');
   },
 };
 

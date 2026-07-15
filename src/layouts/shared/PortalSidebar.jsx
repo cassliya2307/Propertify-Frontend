@@ -42,7 +42,19 @@ const LogoutIcon = () => (
 function PortalSidebar({ collapsed, mobileOpen, onClose, portalLabel, navGroups, basePath }) {
   const navigate  = useNavigate();
   const location  = useLocation();
-  const { logout } = useAuth();
+  const { logout, profileType } = useAuth();
+
+  const handleWorkspaceSwitch = (e) => {
+    const ws = e.target.value;
+    localStorage.setItem('lastWorkspace', `/${ws}`);
+    navigate(`/${ws}`);
+  };
+
+  const handleMobileWorkspaceSwitch = () => {
+    const ws = basePath.startsWith('/buyer') ? 'seller' : 'buyer';
+    localStorage.setItem('lastWorkspace', `/${ws}`);
+    navigate(`/${ws}`);
+  };
 
   const handleNav = (path) => {
     navigate(path);
@@ -92,6 +104,34 @@ function PortalSidebar({ collapsed, mobileOpen, onClose, portalLabel, navGroups,
             </div>
           )}
         </div>
+
+        {/* Workspace Switcher */}
+        {profileType === 'BOTH' && (
+          <div className={styles.workspaceSwitcher}>
+            {!collapsed ? (
+              <select
+                value={basePath.startsWith('/buyer') ? 'buyer' : 'seller'}
+                onChange={handleWorkspaceSwitch}
+                className={styles.workspaceSelect}
+                aria-label="Switch Workspace"
+              >
+                <option value="buyer">Buyer Workspace</option>
+                <option value="seller">Seller Workspace</option>
+              </select>
+            ) : (
+              <button
+                className={styles.workspaceIconBtn}
+                onClick={handleMobileWorkspaceSwitch}
+                title="Switch Workspace"
+                aria-label="Switch Workspace"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
+                </svg>
+              </button>
+            )}
+          </div>
+        )}
 
         {/* Nav */}
         <nav className={styles.nav}>

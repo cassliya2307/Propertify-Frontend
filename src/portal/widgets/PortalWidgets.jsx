@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import AnimatedCounter from '../../components/ui/AnimatedCounter.jsx';
 import styles from './PortalWidgets.module.css';
 
 // 1. StatCard
@@ -7,7 +8,9 @@ export function StatCard({ title, value, icon, trend, trendColor = 'green' }) {
     <div className={styles.statCard}>
       <div className={styles.statInfo}>
         <span className={styles.statLabel}>{title}</span>
-        <strong className={styles.statVal}>{value}</strong>
+        <strong className={styles.statVal}>
+          <AnimatedCounter value={value} />
+        </strong>
         {trend && (
           <span className={`${styles.statTrend} ${styles[`trend_${trendColor}`]}`}>
             {trend}

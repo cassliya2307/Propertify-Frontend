@@ -19,7 +19,7 @@ const claims = [];
 const payments = [];
 
 users
-  .filter(u => u.role === ROLES.BUYER || u.accountType === 'Buyer')
+  .filter(u => u.role === ROLES.PROPERTY_OWNER && (u.profileType === 'BUYER' || u.profileType === 'BOTH') || u.accountType === 'Buyer')
   .forEach(u => {
     buyers.push({
       id: u.id.replace('user-', 'buyer-'),
@@ -41,7 +41,7 @@ users
   });
 
 users
-  .filter(u => u.role === ROLES.SELLER || u.accountType === 'Seller')
+  .filter(u => u.role === ROLES.PROPERTY_OWNER && (u.profileType === 'SELLER' || u.profileType === 'BOTH') || u.accountType === 'Seller')
   .forEach(u => {
     sellers.push({
       id: u.id.replace('user-', 'seller-'),
@@ -106,7 +106,7 @@ function createSeededRandom(seed) {
 
 function initDatabase() {
   const rand = createSeededRandom(42);
-  const customers = users.filter(u => u.role === 'customer');
+  const customers = users.filter(u => u.role === ROLES.PROPERTY_OWNER);
 
   for (let i = 1; i <= 155; i++) {
     const propId = `PROP-${String(i).padStart(3, '0')}`;

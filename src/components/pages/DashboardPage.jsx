@@ -9,7 +9,18 @@ function DashboardPage() {
 
   useEffect(() => {
     if (user?.role) {
-      const target = ROLE_HOME[user.role] || '/';
+      let target = ROLE_HOME[user.role] || '/';
+      
+      if (user.role === 'PROPERTY_OWNER') {
+        if (!user.profileType || user.profileType === 'NONE') target = '/onboarding';
+        else if (user.profileType === 'BUYER') target = '/buyer';
+        else if (user.profileType === 'SELLER') target = '/seller';
+        else {
+          const lastWorkspace = localStorage.getItem('lastWorkspace');
+          target = lastWorkspace || '/buyer';
+        }
+      }
+      
       navigate(target, { replace: true });
     } else {
       navigate('/login', { replace: true });

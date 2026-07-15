@@ -1,6 +1,7 @@
 import Navbar from '../layout/Navbar.jsx';
 import Footer from '../layout/Footer.jsx';
 import Hero from '../hero/Hero.jsx';
+import HeroPropertyCarousel from '../hero/HeroPropertyCarousel.jsx';
 import StatsBar from '../stats/StatsBar.jsx';
 import HowItWorks from '../how-it-works/HowItWorks.jsx';
 import ProtectionGrid from '../protection/ProtectionGrid.jsx';
@@ -14,6 +15,11 @@ function HomePage() {
       <Navbar />
       <main>
         <Hero />
+        
+        <section className="container" style={{ marginTop: '-4rem', position: 'relative', zIndex: 10 }}>
+          <HeroPropertyCarousel />
+        </section>
+
         <StatsBar />
         <HowItWorks />
 

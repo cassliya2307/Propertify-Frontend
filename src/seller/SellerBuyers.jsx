@@ -12,7 +12,7 @@ function SellerBuyers() {
       setIsLoading(true);
       try {
         const res = await usersService.getUsers({ role: 'buyer', limit: 10 });
-        if (res.success) setBuyers(res.data || []);
+        if (res.success) setBuyers(res.data?.content || res.data || []);
       } catch (err) {
         console.error(err);
       } finally {

@@ -41,7 +41,7 @@ async function refreshAccessToken() {
   const refreshToken = tokenStore.getRefresh();
   if (!refreshToken) throw new Error('No refresh token');
 
-  const res = await fetch(`${API_BASE_URL}/auth/refresh`, {
+  const res = await fetch(`${API_BASE_URL}/api/v1/auth/refresh`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ refreshToken }),
@@ -68,18 +68,25 @@ async function request(method, path, { body, params, headers: extraHeaders, sign
     });
   }
 
+  const isFormData = body instanceof FormData;
   const token = tokenStore.getAccess();
   const headers = {
-    'Content-Type': 'application/json',
+    ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...extraHeaders,
   };
+
+  // If the user explicitly passed Content-Type: multipart/form-data, we must delete it
+  // so the browser can automatically set it with the correct boundary.
+  if (headers['Content-Type'] === 'multipart/form-data') {
+    delete headers['Content-Type'];
+  }
 
   const options = {
     method,
     headers,
     signal: signal || AbortSignal.timeout(API_TIMEOUT),
-    ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+    ...(body !== undefined ? { body: isFormData ? body : JSON.stringify(body) } : {}),
   };
 
   let res = await fetch(url.toString(), options);

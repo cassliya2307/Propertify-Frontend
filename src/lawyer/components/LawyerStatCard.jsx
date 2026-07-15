@@ -1,4 +1,5 @@
 import styles from './LawyerStatCard.module.css';
+import AnimatedCounter from '../../components/ui/AnimatedCounter.jsx';
 
 export default function LawyerStatCard({ title, value, description, icon, highlightColor = '#2563eb' }) {
   return (
@@ -8,7 +9,9 @@ export default function LawyerStatCard({ title, value, description, icon, highli
         {icon && <span className={styles.icon}>{icon}</span>}
       </div>
       <div className={styles.body}>
-        <strong className={styles.value}>{value}</strong>
+        <strong className={styles.value}>
+          <AnimatedCounter value={value} />
+        </strong>
         {description && <span className={styles.description}>{description}</span>}
       </div>
     </div>

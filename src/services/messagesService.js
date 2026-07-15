@@ -1,21 +1,14 @@
+import apiClient from './apiClient.js';
+
 export const messagesService = {
   /** Fetch messaging threads */
-  list: async () => {
-    return {
-      success: true,
-      data: [
-        { id: '1', partner: 'Lawyer Audit Officer', lastMsg: 'I have attached coordinate survey validation.', time: '2h ago', unread: true },
-        { id: '2', partner: 'Seller Duplex Owner', lastMsg: 'GPS peg schedules verified.', time: '1d ago', unread: false },
-      ]
-    };
+  list: async (params) => {
+    return apiClient.get('/api/v1/messages', { params });
   },
 
   /** Send message to a thread */
   send: async (payload) => {
-    return {
-      success: true,
-      data: { sender: 'me', text: payload.text, time: 'Now' }
-    };
+    return apiClient.post('/api/v1/messages', { body: payload });
   }
 };
 

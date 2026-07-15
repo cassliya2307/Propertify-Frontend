@@ -1,40 +1,71 @@
 import apiClient from './apiClient.js';
 
 export const propertiesService = {
-  /** List properties with search, type, and status filtering */
-  list: async (params) => {
-    return apiClient.get('/properties', { params });
-  },
-
-  /** Fetch single property details by ID */
-  getById: async (id) => {
-    return apiClient.get(`/properties/${id}`);
-  },
-
-  /** Create/list a new property */
+  /** Create a new property */
   create: async (payload) => {
-    return apiClient.post('/properties', { body: payload });
+    return apiClient.post('/api/v1/properties', { body: payload });
+  },
+
+  /** Get property by ID */
+  getById: async (id) => {
+    return apiClient.get(`/api/v1/properties/${id}`);
+  },
+
+  /** Get all properties for the current user */
+  getMyProperties: async (params) => {
+    return apiClient.get('/api/v1/properties/my', { params });
+  },
+
+  /** Search properties (admin/officer) */
+  search: async (params) => {
+    return apiClient.get('/api/v1/properties/search', { params });
   },
 
   /** Update property details */
   update: async (id, payload) => {
-    return apiClient.put(`/properties/${id}`, { body: payload });
+    return apiClient.put(`/api/v1/properties/${id}`, { body: payload });
   },
 
-  /** Delete property */
+  /** Submit property for verification */
+  submit: async (id) => {
+    return apiClient.post(`/api/v1/properties/${id}/submit`);
+  },
+
+  /** Upload an ownership document (multipart/form-data) */
+  uploadDocument: async (id, formData) => {
+    const documentType = formData.get('documentType') || 'unknown';
+    const documentName = formData.get('documentName') || 'document';
+    
+    return apiClient.post(`/api/v1/properties/${id}/documents`, { 
+      body: formData,
+      params: { documentType, documentName },
+      headers: { 'Content-Type': 'multipart/form-data' } 
+    });
+  },
+
+  /** Delete a property document */
+  deleteDocument: async (id, documentId) => {
+    return apiClient.delete(`/api/v1/properties/${id}/documents/${documentId}`);
+  },
+
+  /** Soft-delete a property */
   delete: async (id) => {
-    return apiClient.delete(`/properties/${id}`);
+    return apiClient.delete(`/api/v1/properties/${id}`);
   },
 
-  /** Fetch documents uploaded for a specific property */
+  // ── Backward Compatibility Wrappers ──
+  list: async (params) => {
+    // If buyer/seller, they probably wanted their own properties, but mockDb returned all.
+    // We'll use search as the generic list endpoint.
+    return apiClient.get('/api/v1/properties/search', { params });
+  },
   getDocuments: async (id) => {
-    return apiClient.get(`/properties/${id}/documents`);
+    // Backend doesn't support fetching documents separately yet.
+    return { success: true, data: [] };
   },
-
-  /** Fetch property trust score metadata */
   getTrustScore: async (id) => {
-    return apiClient.get(`/properties/${id}/trust-score`);
-  },
+    return apiClient.get(`/api/v1/trust-scores/property/${id}`);
+  }
 };
 
 export default propertiesService;

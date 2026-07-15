@@ -66,8 +66,8 @@ function InspectorPropertyDetails() {
               <div className={styles.attributes}>
                 <span className={styles.monoLabel}>Property ID: #{property.id}</span>
                 <h3 className={styles.propTitle}>{property.title}</h3>
-                <p className={styles.address}>📍 {property.address || `${property.city}, ${property.state}`}</p>
-                <span className={styles.price}>₦{Number(property.price).toLocaleString()}</span>
+                <p className={styles.address}>📍 {(property.streetAddress || property.address) || `${property.city}, ${property.state}`}</p>
+                <span className={styles.price}>₦{Number((property.estimatedValue ?? property.price ?? 0)).toLocaleString()}</span>
 
                 <div className={styles.specsGrid}>
                   <div className={styles.spec}>

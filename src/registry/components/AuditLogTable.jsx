@@ -1,4 +1,4 @@
-// AuditLogTable.jsx — PROPERTYIFY Land Registry Portal
+// AuditLogTable.jsx — PROPERTIFY Land Registry Portal
 import React, { useMemo, useState } from 'react';
 import styles from './AuditLogTable.module.css';
 

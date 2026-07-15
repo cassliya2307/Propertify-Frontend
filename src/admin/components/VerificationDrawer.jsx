@@ -320,7 +320,7 @@ function VerificationDrawer({
                       <div className={styles.detailGrid}>
                         <div>
                           <label>Valuation Estimate</label>
-                          <span>₦{property.price.toLocaleString()}</span>
+                          <span>₦{(property.estimatedValue ?? property.price ?? 0).toLocaleString()}</span>
                         </div>
                         <div>
                           <label>Land size</label>
@@ -337,7 +337,7 @@ function VerificationDrawer({
                       </div>
                       <div>
                         <label>Registry Address</label>
-                        <p className={styles.addressText}>{property.address}</p>
+                        <p className={styles.addressText}>{(property.streetAddress || property.address)}</p>
                       </div>
                       <div>
                         <label>Asset Description</label>

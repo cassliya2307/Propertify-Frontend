@@ -85,11 +85,11 @@ function BuyerBrowseProperties() {
 
   const filtered = useMemo(() => {
     return properties.filter(p => {
-      const matchSearch = p.title.toLowerCase().includes(search.toLowerCase()) ||
-                          p.city.toLowerCase().includes(search.toLowerCase()) ||
-                          p.state.toLowerCase().includes(search.toLowerCase());
+      const matchSearch = p.title?.toLowerCase().includes(search.toLowerCase()) ||
+                          p.city?.toLowerCase().includes(search.toLowerCase()) ||
+                          p.state?.toLowerCase().includes(search.toLowerCase());
       
-      const priceVal = Number(p.price || 0);
+      const priceVal = Number(p.estimatedValue ?? (p.estimatedValue ?? p.price ?? 0) ?? 0);
       const matchMinPrice = minPrice === '' || priceVal >= Number(minPrice);
       const matchMaxPrice = maxPrice === '' || priceVal <= Number(maxPrice);
       
@@ -236,7 +236,7 @@ function BuyerBrowseProperties() {
                   <div className={styles.compareBody}>
                     <div className={styles.compareRow}>
                       <label>Valuation Price</label>
-                      <span>₦{Number(p.price).toLocaleString()}</span>
+                      <span>₦{Number(p.estimatedValue ?? (p.estimatedValue ?? p.price ?? 0) ?? 0).toLocaleString()}</span>
                     </div>
                     <div className={styles.compareRow}>
                       <label>State & City</label>
@@ -248,7 +248,7 @@ function BuyerBrowseProperties() {
                     </div>
                     <div className={styles.compareRow}>
                       <label>Registry Status</label>
-                      <span className={styles.verifyStatusText}>Registered</span>
+                      <span className={styles.verifyStatusText}>{p.status === 'VERIFIED' ? 'Verified' : 'Registered'}</span>
                     </div>
                   </div>
                 </div>

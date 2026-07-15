@@ -41,8 +41,20 @@ function AuthSpinner() {
 }
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
-function roleHome(role) {
-  return ROLE_HOME[role] || '/dashboard';
+function roleHome(roles, profileType) {
+  if (roles?.includes(ROLES.PROPERTY_OWNER)) {
+    if (!profileType || profileType === 'NONE') return '/onboarding';
+    if (profileType === 'BUYER') return '/buyer';
+    if (profileType === 'SELLER') return '/seller';
+    const lastWorkspace = localStorage.getItem('lastWorkspace');
+    return lastWorkspace || '/buyer'; // Default for BOTH
+  }
+  if (roles?.includes(ROLES.ADMIN)) return ROLE_HOME[ROLES.ADMIN];
+  if (roles?.includes(ROLES.OFFICER)) return ROLE_HOME[ROLES.OFFICER];
+  if (roles?.includes(ROLES.INSPECTOR)) return ROLE_HOME[ROLES.INSPECTOR];
+  if (roles?.includes(ROLES.LAWYER)) return ROLE_HOME[ROLES.LAWYER];
+  if (roles?.includes(ROLES.REGISTRY)) return ROLE_HOME[ROLES.REGISTRY];
+  return '/dashboard';
 }
 
 // ── ProtectedRoute — any authenticated user ────────────────────────────────────
@@ -55,95 +67,95 @@ export function ProtectedRoute({ children }) {
 
 // ── PublicRoute — unauthenticated only ────────────────────────────────────────
 export function PublicRoute({ children }) {
-  const { isAuthenticated, role, isLoading } = useAuth();
+  const { isAuthenticated, roles, profileType, isLoading } = useAuth();
   if (isLoading)       return <AuthSpinner />;
-  if (isAuthenticated) return <Navigate to={roleHome(role)} replace />;
+  if (isAuthenticated) return <Navigate to={roleHome(roles, profileType)} replace />;
   return children;
 }
 
 // ── RoleRoute — generic guard, accepts array of allowed roles ─────────────────
-export function RoleRoute({ children, roles, fallback }) {
-  const { isAuthenticated, role, isLoading } = useAuth();
+export function RoleRoute({ children, allowedRoles, fallback }) {
+  const { isAuthenticated, roles, profileType, isLoading, hasRole } = useAuth();
   if (isLoading)        return <AuthSpinner />;
   if (!isAuthenticated) return <Navigate to="/login" replace />;
-  if (!roles.includes(role)) {
-    return <Navigate to={fallback || roleHome(role)} replace />;
+  
+  if (!hasRole(...allowedRoles)) {
+    return <Navigate to={fallback || roleHome(roles, profileType)} replace />;
   }
   return children;
 }
 
 // ── AdminRoute ────────────────────────────────────────────────────────────────
 export function AdminRoute({ children }) {
-  const { isAuthenticated, isAdmin, role, isLoading } = useAuth();
+  const { isAuthenticated, isAdmin, roles, profileType, isLoading } = useAuth();
   if (isLoading)        return <AuthSpinner />;
   if (!isAuthenticated) return <Navigate to="/login" replace />;
-  if (!isAdmin)         return <Navigate to={roleHome(role)} replace />;
+  if (!isAdmin)         return <Navigate to={roleHome(roles, profileType)} replace />;
   return children;
 }
 
 // ── OfficerRoute ──────────────────────────────────────────────────────────────
 export function OfficerRoute({ children }) {
-  const { isAuthenticated, role, isLoading } = useAuth();
+  const { isAuthenticated, isOfficer, roles, profileType, isLoading } = useAuth();
   if (isLoading)        return <AuthSpinner />;
   if (!isAuthenticated) return <Navigate to="/login" replace />;
-  // Admins can also access officer portal
-  if (role !== ROLES.OFFICER && role !== ROLES.ADMIN) {
-    return <Navigate to={roleHome(role)} replace />;
+  if (!isOfficer) {
+    return <Navigate to={roleHome(roles, profileType)} replace />;
   }
   return children;
 }
 
 // ── InspectorRoute ────────────────────────────────────────────────────────────
 export function InspectorRoute({ children }) {
-  const { isAuthenticated, role, isLoading } = useAuth();
+  const { isAuthenticated, isInspector, roles, profileType, isLoading } = useAuth();
   if (isLoading)        return <AuthSpinner />;
   if (!isAuthenticated) return <Navigate to="/login" replace />;
-  if (role !== ROLES.INSPECTOR && role !== ROLES.ADMIN) {
-    return <Navigate to={roleHome(role)} replace />;
+  if (!isInspector) {
+    return <Navigate to={roleHome(roles, profileType)} replace />;
   }
   return children;
 }
 
 // ── LawyerRoute ───────────────────────────────────────────────────────────────
 export function LawyerRoute({ children }) {
-  const { isAuthenticated, role, isLoading } = useAuth();
+  const { isAuthenticated, isLawyer, roles, profileType, isLoading } = useAuth();
   if (isLoading)        return <AuthSpinner />;
   if (!isAuthenticated) return <Navigate to="/login" replace />;
-  if (role !== ROLES.LAWYER && role !== ROLES.ADMIN) {
-    return <Navigate to={roleHome(role)} replace />;
+  if (!isLawyer) {
+    return <Navigate to={roleHome(roles, profileType)} replace />;
   }
   return children;
 }
 
 // ── RegistryRoute ─────────────────────────────────────────────────────────────
 export function RegistryRoute({ children }) {
-  const { isAuthenticated, role, isLoading } = useAuth();
+  const { isAuthenticated, isRegistry, roles, profileType, isLoading } = useAuth();
   if (isLoading)        return <AuthSpinner />;
   if (!isAuthenticated) return <Navigate to="/login" replace />;
-  if (role !== ROLES.REGISTRY && role !== ROLES.ADMIN) {
-    return <Navigate to={roleHome(role)} replace />;
+  if (!isRegistry) {
+    return <Navigate to={roleHome(roles, profileType)} replace />;
   }
   return children;
 }
 
 // ── BuyerRoute ────────────────────────────────────────────────────────────────
 export function BuyerRoute({ children }) {
-  const { isAuthenticated, role, isLoading } = useAuth();
+  const { isAuthenticated, isBuyer, roles, profileType, isLoading } = useAuth();
   if (isLoading)        return <AuthSpinner />;
   if (!isAuthenticated) return <Navigate to="/login" replace />;
-  if (role !== ROLES.BUYER && role !== ROLES.ADMIN) {
-    return <Navigate to={roleHome(role)} replace />;
+  if (!isBuyer) {
+    return <Navigate to={roleHome(roles, profileType)} replace />;
   }
   return children;
 }
 
 // ── SellerRoute ───────────────────────────────────────────────────────────────
 export function SellerRoute({ children }) {
-  const { isAuthenticated, role, isLoading } = useAuth();
+  const { isAuthenticated, isSeller, roles, profileType, isLoading } = useAuth();
   if (isLoading)        return <AuthSpinner />;
   if (!isAuthenticated) return <Navigate to="/login" replace />;
-  if (role !== ROLES.SELLER && role !== ROLES.ADMIN) {
-    return <Navigate to={roleHome(role)} replace />;
+  if (!isSeller) {
+    return <Navigate to={roleHome(roles, profileType)} replace />;
   }
   return children;
 }

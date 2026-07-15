@@ -157,7 +157,7 @@ function BuyerTrustScore() {
             >
               {properties.map(p => (
                 <option key={p.id} value={p.id}>
-                  {p.title} — ₦{Number(p.price).toLocaleString()} ({p.city})
+                  {p.title} — ₦{Number((p.estimatedValue ?? p.price ?? 0)).toLocaleString()} ({p.city})
                 </option>
               ))}
             </select>

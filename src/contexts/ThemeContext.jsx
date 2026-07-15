@@ -8,11 +8,11 @@ function getSystemTheme() {
 
 export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState(() => {
-    try { return localStorage.getItem('propertyify_theme') || 'system'; }
-    catch { return 'system'; }
+    try { return localStorage.getItem('propertyify_theme') || 'light'; }
+    catch { return 'light'; }
   });
 
-  const resolvedTheme = theme === 'system' ? getSystemTheme() : theme;
+  const resolvedTheme = theme === 'system' ? 'light' : theme;
   const isDark = resolvedTheme === 'dark';
 
   const setTheme = (newTheme) => {
@@ -26,12 +26,7 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     if (theme !== 'system') return;
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const handler = () => {
-      document.documentElement.setAttribute('data-theme', getSystemTheme());
-    };
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
+    document.documentElement.setAttribute('data-theme', 'light');
   }, [theme]);
 
   return (

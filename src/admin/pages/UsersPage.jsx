@@ -92,8 +92,9 @@ function UsersPage() {
   const fetchStats = useCallback(async () => {
     try {
       const res = await usersService.getUsers({ limit: 1000 });
-      if (res.success) {
-        setAllUsersForStats(res.data || []);
+      if (res.success && res.data) {
+        const content = res.data.content || res.data;
+        setAllUsersForStats(Array.isArray(content) ? content : []);
       }
     } catch (err) {
       console.error('Error fetching global users stats:', err);
@@ -112,8 +113,9 @@ function UsersPage() {
         dateRange: filters.dateRange,
         limit: 1000, // Load results matching filters
       });
-      if (res.success) {
-        setUsers(res.data || []);
+      if (res.success && res.data) {
+        const content = res.data.content || res.data;
+        setUsers(Array.isArray(content) ? content : []);
       }
     } catch (err) {
       showToast(err.message || 'Failed to load users list.', 'error');
@@ -207,13 +209,25 @@ function UsersPage() {
 
   const handleAssignRole = useCallback(async (userId, newRole) => {
     try {
-      await usersService.updateRole(userId, newRole);
-      showToast('User role updated successfully.');
+      await usersService.assignRole(userId, newRole);
+      showToast('User role assigned successfully.');
       setAssignRoleTarget(null);
       fetchUserData();
       fetchStats();
     } catch (err) {
       showToast(err.message || 'Failed to assign role.', 'error');
+    }
+  }, [fetchUserData, fetchStats, showToast]);
+
+  const handleRemoveRole = useCallback(async (userId, roleToRemove) => {
+    try {
+      await usersService.removeRole(userId, roleToRemove);
+      showToast('User role removed successfully.');
+      setAssignRoleTarget(null);
+      fetchUserData();
+      fetchStats();
+    } catch (err) {
+      showToast(err.message || 'Failed to remove role.', 'error');
     }
   }, [fetchUserData, fetchStats, showToast]);
 
@@ -358,6 +372,7 @@ function UsersPage() {
           user={assignRoleTarget}
           onClose={() => setAssignRoleTarget(null)}
           onSave={handleAssignRole}
+          onRemove={handleRemoveRole}
         />
       )}
 

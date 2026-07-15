@@ -52,7 +52,7 @@ function Footer() {
         </div>
 
         <div className={styles.footerBottom}>
-          <span>© 2024 Propertify. All rights reserved.</span>
+          <span>© 2026 Propertify. All rights reserved.</span>
           <div className={styles.footerBottomLinks}>
             <a href="#">Privacy Policy</a>
             <a href="#">Terms of Service</a>

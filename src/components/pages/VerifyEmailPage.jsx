@@ -1,143 +1,84 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect, useRef } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext.jsx';
 import styles from './VerifyEmailPage.module.css';
 
 function VerifyEmailPage() {
   const navigate = useNavigate();
-  const { user, verifyEmail, isLoading } = useAuth();
-  const [code, setCode] = useState(['', '', '', '', '', '']);
-  const [error, setError] = useState('');
-  const [resendCount, setResendCount] = useState(0);
-  const [canResend, setCanResend] = useState(false);
+  const [searchParams] = useSearchParams();
+  const token = searchParams.get('token');
+  const { verifyEmail } = useAuth();
+  
+  const [status, setStatus] = useState(token ? 'loading' : 'missing'); // 'missing', 'loading', 'success', 'error'
+  const [errorMsg, setErrorMsg] = useState('');
+  const didRun = useRef(false);
 
-  // Redirect if not authenticated or already verified
   useEffect(() => {
-    if (!user) {
-      navigate('/login', { replace: true });
-    } else if (user.verified) {
-      navigate('/dashboard', { replace: true });
+    if (!token) return;
+
+    if (didRun.current) return;
+    didRun.current = true;
+
+    async function doVerify() {
+      const res = await verifyEmail(token);
+      if (res.success) {
+        setStatus('success');
+        setTimeout(() => {
+          navigate('/login', { replace: true });
+        }, 3000);
+      } else {
+        setStatus('error');
+        setErrorMsg(res.error || 'Verification failed. The link might be expired or invalid.');
+      }
     }
-  }, [user, navigate]);
-
-  const handleCodeChange = (index, value) => {
-    if (!/^\d*$/.test(value)) return; // Only allow digits
-
-    const newCode = [...code];
-    newCode[index] = value.slice(-1);
-    setCode(newCode);
-
-    // Auto-focus next input
-    if (value && index < 5) {
-      const nextInput = document.getElementById(`code-${index + 1}`);
-      if (nextInput) nextInput.focus();
-    }
-  };
-
-  const handleKeyDown = (index, e) => {
-    if (e.key === 'Backspace' && !code[index] && index > 0) {
-      const prevInput = document.getElementById(`code-${index - 1}`);
-      if (prevInput) prevInput.focus();
-    }
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    const fullCode = code.join('');
-
-    if (fullCode.length !== 6) {
-      setError('Please enter all 6 digits');
-      return;
-    }
-
-    const result = await verifyEmail(fullCode);
-    if (result.success) {
-      navigate('/dashboard', { replace: true });
-    } else {
-      setError(result.error || 'Invalid verification code');
-    }
-  };
-
-  const handleResend = () => {
-    if (canResend) {
-      // Simulate resending code
-      setResendCount(prev => prev + 1);
-      setCanResend(false);
-      setError('');
-      setCode(['', '', '', '', '', '']);
-
-      // Reset resend button after 30 seconds
-      setTimeout(() => setCanResend(true), 30000);
-    }
-  };
-
-  if (!user) return null;
+    doVerify();
+  }, [token, verifyEmail, navigate]);
 
   return (
     <div className={styles.container}>
       <div className={styles.card}>
         <div className={styles.header}>
           <svg className={styles.icon} viewBox="0 0 24 24" fill="none">
-            <path
-              d="M2 12c0-4.97 3.46-9.06 8-9.9m0 19.8c-4.54-.84-8-4.93-8-9.9m20 0c0 4.97-3.46 9.06-8 9.9m0-19.8c4.54.84 8 4.93 8 9.9"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
+            {status === 'success' ? (
+              <path d="M5 13l4 4L19 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            ) : status === 'error' || status === 'missing' ? (
+              <path d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            ) : (
+              <path d="M2 12c0-4.97 3.46-9.06 8-9.9m0 19.8c-4.54-.84-8-4.93-8-9.9m20 0c0 4.97-3.46 9.06-8 9.9m0-19.8c4.54.84 8 4.93 8 9.9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            )}
           </svg>
-          <h1 className={styles.title}>Verify Your Email</h1>
-          <p className={styles.subtitle}>
-            We sent a verification code to <strong>{user?.email}</strong>
-          </p>
+          <h1 className={styles.title}>Email Verification</h1>
         </div>
 
-        <form className={styles.form} onSubmit={handleSubmit}>
-          <div className={styles.codeInput}>
-            {code.map((digit, index) => (
-              <input
-                key={index}
-                id={`code-${index}`}
-                type="text"
-                maxLength="1"
-                value={digit}
-                onChange={(e) => handleCodeChange(index, e.target.value)}
-                onKeyDown={(e) => handleKeyDown(index, e)}
-                className={styles.digit}
-                disabled={isLoading}
-                autoFocus={index === 0}
-                inputMode="numeric"
-              />
-            ))}
-          </div>
+        <div className={styles.content}>
+          {status === 'missing' && (
+            <p className={styles.subtitle}>
+              No verification token found. Please check your email for the verification link.
+            </p>
+          )}
 
-          {error && <div className={styles.error}>{error}</div>}
+          {status === 'loading' && (
+            <div className={styles.loadingContainer}>
+              <span className={styles.spinner}></span>
+              <p>Verifying your email address, please wait...</p>
+            </div>
+          )}
 
-          <button
-            type="submit"
-            className={styles.submitButton}
-            disabled={isLoading || code.join('').length !== 6}
-          >
-            {isLoading ? (
-              <>
-                <span className={styles.spinner}></span>
-                Verifying...
-              </>
-            ) : (
-              'Verify Email'
-            )}
-          </button>
-        </form>
+          {status === 'success' && (
+            <div className={styles.successContainer}>
+              <p>Your email has been successfully verified!</p>
+              <p>Redirecting you to login...</p>
+            </div>
+          )}
 
-        <div className={styles.resend}>
-          <p>Didn't receive the code?</p>
-          <button
-            type="button"
-            className={styles.resendButton}
-            onClick={handleResend}
-            disabled={!canResend || isLoading}
-          >
-            {canResend ? 'Resend Code' : `Resend in ${30}s`}
-          </button>
+          {status === 'error' && (
+            <div className={styles.errorContainer}>
+              <div className={styles.error}>{errorMsg}</div>
+              <button className={styles.submitButton} onClick={() => navigate('/login')}>
+                Go to Login
+              </button>
+            </div>
+          )}
         </div>
 
         <p className={styles.help}>

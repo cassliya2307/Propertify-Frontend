@@ -12,8 +12,8 @@ function SellerMyProperties() {
   const loadProperties = async () => {
     setIsLoading(true);
     try {
-      const res = await propertiesService.list({ limit: 100 });
-      if (res.success) setProperties(res.data || []);
+      const res = await propertiesService.getMyProperties({ limit: 100 });
+      if (res.success) setProperties(res.data?.content || res.data || []);
     } catch (err) {
       console.error(err);
     } finally {

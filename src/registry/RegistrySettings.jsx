@@ -379,7 +379,7 @@ export default function RegistrySettings() {
           {activeSection === 'appearance' && (
             <section className={styles.section}>
               <h2 className={styles.sectionTitle}>Appearance</h2>
-              <p className={styles.sectionDesc}>Customise the look and feel of the PROPERTYIFY portal</p>
+              <p className={styles.sectionDesc}>Customise the look and feel of the PROPERTIFY portal</p>
               <div className={styles.themeOptions}>
                 {['Light', 'Dark', 'System'].map((theme) => (
                   <div key={theme} className={`${styles.themeCard} ${theme === 'Light' ? styles.activeTheme : ''}`}>

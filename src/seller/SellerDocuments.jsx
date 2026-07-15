@@ -25,7 +25,7 @@ function SellerDocuments() {
     setIsLoading(true);
     try {
       const res = await documentsService.list({ limit: 100 });
-      if (res.success) setDocuments(res.data || []);
+      if (res.success) setDocuments(res.data?.content || res.data || []);
     } catch (err) {
       console.error(err);
     } finally {

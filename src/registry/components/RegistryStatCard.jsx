@@ -1,6 +1,7 @@
-// RegistryStatCard.jsx — PROPERTYIFY Land Registry Portal
+// RegistryStatCard.jsx — PROPERTIFY Land Registry Portal
 import React from 'react';
 import styles from './RegistryStatCard.module.css';
+import AnimatedCounter from '../../components/ui/AnimatedCounter.jsx';
 
 /**
  * Color map: maps the `color` prop to a hex value used for the icon SVG fill.
@@ -38,7 +39,6 @@ const RegistryStatCard = ({
 
   return (
     <div className={styles.card}>
-      {/* ── Top Row: title + icon ──────────────────────────────────────── */}
       <div className={styles.topRow}>
         <p className={styles.titleText}>{title}</p>
 
@@ -62,7 +62,9 @@ const RegistryStatCard = ({
       </div>
 
       {/* ── Value ─────────────────────────────────────────────────────── */}
-      <div className={styles.value}>{value}</div>
+      <div className={styles.value}>
+        <AnimatedCounter value={value} />
+      </div>
 
       {/* ── Bottom Row: subtitle + trend ───────────────────────────────── */}
       <div className={styles.bottom}>

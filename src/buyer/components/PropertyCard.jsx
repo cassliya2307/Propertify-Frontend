@@ -3,18 +3,20 @@ import styles from './PropertyCard.module.css';
 export default function PropertyCard({ property, onSave, isSaved, onViewDetails, actions }) {
   const {
     id,
+    estimatedValue,
     price,
     title,
     city,
     state,
     bedrooms,
     bathrooms,
-    size,
     trustScore,
     status,
     insuranceStatus,
     images
   } = property;
+
+  const displayPrice = estimatedValue ?? price ?? 0;
 
   return (
     <div className={styles.card}>
@@ -26,10 +28,10 @@ export default function PropertyCard({ property, onSave, isSaved, onViewDetails,
           loading="lazy"
         />
         <div className={styles.badgeRow}>
-          <span className={`badge ${status === 'verified' ? 'badge-success' : 'badge-warning'}`}>
-            {status === 'verified' ? 'Verified' : 'Pending Verification'}
+          <span className={`badge ${status === 'VERIFIED' ? 'badge-success' : 'badge-warning'}`}>
+            {status === 'VERIFIED' ? 'Verified' : 'Pending Verification'}
           </span>
-          {insuranceStatus !== 'none' && (
+          {insuranceStatus && insuranceStatus !== 'none' && (
             <span className="badge badge-info">Insurance Available</span>
           )}
         </div>
@@ -37,7 +39,7 @@ export default function PropertyCard({ property, onSave, isSaved, onViewDetails,
       
       <div className={styles.content}>
         <div className={styles.headerRow}>
-          <span className={styles.price}>₦{Number(price).toLocaleString()}</span>
+          <span className={styles.price}>₦{Number(displayPrice).toLocaleString()}</span>
           <span className={styles.trustBadge}>Trust: {trustScore || 85}%</span>
         </div>
         
@@ -47,7 +49,6 @@ export default function PropertyCard({ property, onSave, isSaved, onViewDetails,
         <div className={styles.specs}>
           {bedrooms > 0 && <span>{bedrooms} Beds</span>}
           {bathrooms > 0 && <span>{bathrooms} Baths</span>}
-          <span>{size}</span>
         </div>
         
         <div className={styles.actionRow}>

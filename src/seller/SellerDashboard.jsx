@@ -20,14 +20,14 @@ function SellerDashboard() {
     async function loadDashboardData() {
       setIsLoading(true);
       try {
-        const propRes = await propertiesService.list({ limit: 100 });
-        if (propRes.success) setProperties(propRes.data || []);
+        const propRes = await propertiesService.getMyProperties({ limit: 100 });
+        if (propRes.success) setProperties(propRes.data?.content || propRes.data || []);
 
         const verRes = await verificationService.list({ limit: 100 });
-        if (verRes.success) setVerifications(verRes.data || []);
+        if (verRes.success) setVerifications(verRes.data?.content || verRes.data || []);
 
         const payRes = await paymentsService.list({ limit: 100 });
-        if (payRes.success) setPayments(payRes.data || []);
+        if (payRes.success) setPayments(payRes.data?.content || payRes.data || []);
       } catch (err) {
         console.error(err);
       } finally {

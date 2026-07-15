@@ -259,7 +259,7 @@ function PropertiesPage() {
     const rows = properties.map(p => [
       p.id,
       p.title,
-      p.address,
+      (p.streetAddress || p.address),
       p.state,
       p.city,
       p.ownerName,
@@ -268,7 +268,7 @@ function PropertiesPage() {
       p.status,
       p.trustScore,
       p.insuranceStatus,
-      p.price,
+      (p.estimatedValue ?? p.price ?? 0),
       p.createdDate
     ]);
     const csvContent = [headers, ...rows].map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');

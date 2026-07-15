@@ -13,10 +13,10 @@ function SellerPayments() {
     setIsLoading(true);
     try {
       const payRes = await paymentsService.list({ limit: 100 });
-      if (payRes.success) setPayments(payRes.data || []);
+      if (payRes.success) setPayments(payRes.data?.content || payRes.data || []);
 
       const escRes = await paymentsService.listEscrows({ limit: 100 });
-      if (escRes.success) setEscrows(escRes.data || []);
+      if (escRes.success) setEscrows(escRes.data?.content || escRes.data || []);
     } catch (err) {
       console.error(err);
     } finally {

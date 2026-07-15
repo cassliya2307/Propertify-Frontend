@@ -5,7 +5,7 @@ function PortalFooter() {
   return (
     <footer className={styles.footer}>
       <span className={styles.copy}>
-        &copy; {currentYear} PROPERTYIFY. All rights reserved. Secure Property Escrow & Verification Portal.
+        &copy; {currentYear} PROPERTIFY. All rights reserved. Secure Property Escrow & Verification Portal.
       </span>
       <div className={styles.links}>
         <a href="#terms" className={styles.link}>Terms of Service</a>

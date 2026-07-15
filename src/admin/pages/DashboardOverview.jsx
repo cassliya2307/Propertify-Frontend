@@ -25,18 +25,25 @@ function DashboardOverview() {
   useEffect(() => {
     async function loadData() {
       setIsLoading(true);
+
+      const extractArray = (res) => {
+        if (!res?.success || !res?.data) return [];
+        const content = res.data.content || res.data;
+        return Array.isArray(content) ? content : [];
+      };
+
       try {
         const propRes = await propertiesService.list({ limit: 100 });
-        if (propRes.success) setProperties(propRes.data || []);
+        setProperties(extractArray(propRes));
 
         const verRes = await verificationService.list({ limit: 100 });
-        if (verRes.success) setVerifications(verRes.data || []);
+        setVerifications(extractArray(verRes));
 
         const payRes = await paymentsService.list({ limit: 100 });
-        if (payRes.success) setPayments(payRes.data || []);
+        setPayments(extractArray(payRes));
 
         const usersRes = await usersService.getUsers({ limit: 100 });
-        if (usersRes.success) setUsersCount(usersRes.data?.length || 0);
+        setUsersCount(extractArray(usersRes).length);
       } catch (err) {
         console.error(err);
       } finally {

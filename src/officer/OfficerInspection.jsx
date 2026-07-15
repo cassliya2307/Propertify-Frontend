@@ -63,12 +63,12 @@ function OfficerInspection() {
             <div className={styles.meta}>
               <span className={styles.idLabel}>Property ID: #{property.id}</span>
               <h3 className={styles.propTitle}>{property.title}</h3>
-              <p className={styles.address}>📍 {property.address || `${property.city}, ${property.state}`}</p>
+              <p className={styles.address}>📍 {(property.streetAddress || property.address) || `${property.city}, ${property.state}`}</p>
               
               <div className={styles.statsGrid}>
                 <div className={styles.stat}>
                   <label>Price Valuation</label>
-                  <strong>₦{Number(property.price).toLocaleString()}</strong>
+                  <strong>₦{Number((property.estimatedValue ?? property.price ?? 0)).toLocaleString()}</strong>
                 </div>
                 <div className={styles.stat}>
                   <label>Plot Area Size</label>

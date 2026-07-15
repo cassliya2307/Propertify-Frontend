@@ -1,4 +1,4 @@
-// TransferTimeline.jsx — PROPERTYIFY Land Registry Portal
+// TransferTimeline.jsx — PROPERTIFY Land Registry Portal
 import React from 'react';
 import styles from './TransferTimeline.module.css';
 

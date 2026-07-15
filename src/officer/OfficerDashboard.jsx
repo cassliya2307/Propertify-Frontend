@@ -51,7 +51,7 @@ function OfficerDashboard() {
     <div className={styles.container}>
       <PortalHeader
         title={`Good Morning, Officer ${officerName}`}
-        subtitle="PROPERTYIFY internal verification dashboard. Review GPS coordinate pegs, boundary matches, and transfer deeds."
+        subtitle="PROPERTIFY internal verification dashboard. Review GPS coordinate pegs, boundary matches, and transfer deeds."
       />
 
       {isLoading ? (

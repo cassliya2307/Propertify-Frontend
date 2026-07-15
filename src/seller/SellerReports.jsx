@@ -15,7 +15,7 @@ function SellerReports() {
       setIsLoading(true);
       try {
         const res = await propertiesService.list({ limit: 100 });
-        if (res.success) setProperties(res.data || []);
+        if (res.success) setProperties(res.data?.content || res.data || []);
       } catch (err) {
         console.error(err);
       } finally {

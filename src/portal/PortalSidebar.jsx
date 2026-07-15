@@ -30,7 +30,7 @@ function PortalSidebar({
         <div className={styles.logoBox}>P</div>
         {!collapsed && (
           <div className={styles.logoText}>
-            <strong>PROPERTYIFY</strong>
+            <strong>PROPERTIFY</strong>
             <span>{role.toUpperCase()}</span>
           </div>
         )}

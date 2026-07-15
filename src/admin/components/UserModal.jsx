@@ -1,7 +1,16 @@
 import { useState, useEffect } from 'react';
 import styles from './UserModal.module.css';
+import { ROLES as GLOBAL_ROLES } from '../../constants/index.js';
 
-const ROLES = ['admin', 'officer', 'customer'];
+// Convert global roles object to an array for the dropdown, mapping them to their backend counterparts
+const ROLES = [
+  { value: GLOBAL_ROLES.ADMIN, label: 'Administrator' },
+  { value: GLOBAL_ROLES.OFFICER, label: 'Verification Officer' },
+  { value: GLOBAL_ROLES.LAWYER, label: 'Legal Officer' },
+  { value: GLOBAL_ROLES.REGISTRY, label: 'Registry Officer' },
+  { value: GLOBAL_ROLES.PROPERTY_OWNER, label: 'Customer / Property Owner' }
+];
+
 const STATUSES = ['active', 'inactive', 'suspended'];
 const ACCOUNT_TYPES = ['Buyer', 'Seller', 'Lawyer', 'Surveyor', 'Insurance Officer', 'Developer', 'Administrator', 'Verification Officer'];
 
@@ -17,7 +26,7 @@ function UserModal({ mode, user, onClose, onSave }) {
     name: '',
     email: '',
     phone: '',
-    role: 'customer',
+    role: GLOBAL_ROLES.PROPERTY_OWNER,
     status: 'active',
     accountType: 'Buyer',
     verified: false,
@@ -89,6 +98,7 @@ function UserModal({ mode, user, onClose, onSave }) {
       status: form.status,
       accountType: form.accountType,
       verified: form.verified,
+      password: form.password, // Pass the generated password for creation
       joinedDate: user?.joinedDate || new Date().toISOString().split('T')[0],
       lastLogin: user?.lastLogin || '—',
       propertiesOwned: user?.propertiesOwned || 0,
@@ -171,7 +181,7 @@ function UserModal({ mode, user, onClose, onSave }) {
               <div className={styles.field}>
                 <label htmlFor="modal-role">Role <span className={styles.req}>*</span></label>
                 <select id="modal-role" name="role" value={form.role} onChange={handleChange}>
-                  {ROLES.map(r => <option key={r} value={r}>{r.charAt(0).toUpperCase() + r.slice(1)}</option>)}
+                  {ROLES.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}
                 </select>
               </div>
 

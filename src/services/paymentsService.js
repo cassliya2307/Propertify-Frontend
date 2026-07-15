@@ -3,32 +3,36 @@ import apiClient from './apiClient.js';
 export const paymentsService = {
   /** Fetch paginated list of payment transactions with optional filters */
   list: async (params) => {
-    return apiClient.get('/payments', { params });
+    return apiClient.get('/api/v1/payments/history', { params });
   },
 
-  /** Get detailed transaction record by ID */
-  getById: async (id) => {
-    return apiClient.get(`/payments/${id}`);
+  /** Get detailed transaction record by reference */
+  getById: async (reference) => {
+    return apiClient.get(`/api/v1/payments/${reference}`);
   },
 
-  /** Process/initiate a new payment (e.g. escrow deposits, verification fee payment) */
+  /** Process/initiate a new payment */
   create: async (payload) => {
-    return apiClient.post('/payments', { body: payload });
+    return apiClient.post('/api/v1/payments', { body: payload });
   },
 
-  /** Update transaction status (e.g. refunds approval/rejection) */
+  /** Refund payment */
   updateStatus: async (id, payload) => {
-    return apiClient.patch(`/payments/${id}/status`, { body: payload });
+    if (payload && payload.status === 'refunded') {
+      return apiClient.post(`/api/v1/payments/${id}/refund`);
+    }
+    // Fallback if needed
+    return apiClient.patch(`/api/v1/payments/${id}/status`, { body: payload });
   },
 
-  /** Fetch list of escrow holdings accounts */
+  // ── Backward Compatibility Wrappers ──
   listEscrows: async (params) => {
-    return apiClient.get('/payments/escrow', { params });
+    // Escrow endpoint does not exist in backend contract. Fallback to empty.
+    return { success: true, data: [], pagination: { total: 0 } };
   },
 
-  /** Update release status or release conditions for an escrow vault */
   updateEscrowStatus: async (id, payload) => {
-    return apiClient.patch(`/payments/escrow/${id}/status`, { body: payload });
+    return { success: false, message: 'Escrow feature not supported by backend yet.' };
   },
 };
 

@@ -1,8 +1,6 @@
 import httpClient from './httpClient.js';
 import { mockDb } from './mockDb.js';
 
-// Toggle this to false to connect to the real backend via httpClient.js
-const USE_MOCK = true;
 
 // Helper to simulate network latency
 const delay = (ms = 600) => new Promise(resolve => setTimeout(resolve, ms));
@@ -30,7 +28,7 @@ const paginate = (list, page = 1, limit = 10) => {
 // Mock Router definitions
 const mockRoutes = {
   // ── Auth ────────────────────────────────────────────────────────────────────
-  'POST /auth/login': async ({ body }) => {
+  'POST /api/v1/auth/login': async ({ body }) => {
     const { email, password } = body || {};
     const matched = mockDb.users.findOne(
       u => u.email.toLowerCase() === email?.toLowerCase() && 
@@ -45,6 +43,8 @@ const mockRoutes = {
           user: userWithoutPassword,
           accessToken: `mock-jwt-access-${matched.id}`,
           refreshToken: `mock-jwt-refresh-${matched.id}`,
+          expiresIn: 3600,
+          refreshExpiresIn: 86400,
         },
         message: 'Login successful.',
       };
@@ -52,30 +52,36 @@ const mockRoutes = {
     throw new Error('Invalid email or password.');
   },
 
-  'POST /auth/register': async ({ body }) => {
-    const { email, fullName, phone, accountType, password } = body || {};
+  'POST /api/v1/auth/register': async ({ body }) => {
+    const { email, firstName, lastName, fullName, phone, phoneNumber, accountType, password } = body || {};
     if (mockDb.users.findOne(u => u.email.toLowerCase() === email?.toLowerCase())) {
       throw new Error('Email address is already registered.');
     }
     
     const getRoleFromType = (type) => {
       const t = type?.toLowerCase() || '';
-      if (t === 'buyer') return 'buyer';
-      if (t === 'seller') return 'seller';
-      if (t.includes('officer') || t.includes('verification')) return 'officer';
-      if (t.includes('inspector')) return 'inspector';
-      if (t.includes('lawyer')) return 'lawyer';
-      if (t.includes('registry')) return 'registry';
-      return 'buyer';
+      if (t === 'buyer' || t === 'seller') return 'PROPERTY_OWNER';
+      if (t.includes('officer') || t.includes('verification')) return 'VERIFICATION_OFFICER';
+      if (t.includes('inspector')) return 'INSPECTOR';
+      if (t.includes('lawyer')) return 'LEGAL_OFFICER';
+      if (t.includes('registry')) return 'LAND_REGISTRY_OFFICER';
+      if (t === 'administrator' || t === 'admin') return 'ADMINISTRATOR';
+      return 'PROPERTY_OWNER';
     };
 
+    const role = getRoleFromType(accountType);
+    const profileType = role === 'PROPERTY_OWNER' ? 'NONE' : undefined;
+
     const createdUser = mockDb.users.insert({
-      name: fullName,
+      name: fullName || `${firstName} ${lastName}`.trim(),
       email,
-      phone,
+      phone: phoneNumber || phone,
       accountType,
-      role: getRoleFromType(accountType),
+      role,
+      roles: [role],
+      profileType,
       verified: false,
+      emailVerified: false,
       password: password || 'Password123!',
     });
     return {
@@ -85,24 +91,37 @@ const mockRoutes = {
     };
   },
 
-  'POST /auth/logout': async () => {
+  'POST /api/v1/auth/logout': async () => {
     return { success: true, message: 'Logged out successfully.' };
   },
 
-  'POST /auth/verify-email': async ({ body }) => {
-    const { code } = body || {};
-    if (code?.length === 6) {
+  'GET /api/v1/auth/verify-email': async ({ query }) => {
+    const { token } = query || {};
+    if (!token) {
+      throw new Error('Verification token is missing.');
+    }
+    // In mock, accept any 6+ char token or "123456" for simplicity
+    if (token.length >= 6) {
       return { success: true, message: 'Email verified successfully.' };
     }
-    throw new Error('Invalid verification code.');
+    throw new Error('Invalid verification token.');
   },
 
-  'GET /auth/me': async () => {
-    const currentUser = mockDb.users.findOne(u => u.id === 'admin-001'); // Mock session
+  'GET /api/v1/users/me': async () => {
+    const token = tokenStore.getAccess();
+    if (token && token.startsWith('mock-jwt-access-')) {
+       const userId = token.replace('mock-jwt-access-', '');
+       const currentUser = mockDb.users.findOne(u => u.id === userId);
+       if (currentUser) {
+          const { password, ...userWithoutPassword } = currentUser;
+          return { success: true, data: userWithoutPassword };
+       }
+    }
+    const currentUser = mockDb.users.findOne(u => u.id === 'admin-001'); // Fallback
     return { success: true, data: currentUser };
   },
 
-  'GET /notifications': async () => {
+  'GET /api/v1/notifications': async () => {
     return {
       success: true,
       data: [
@@ -134,8 +153,34 @@ const mockRoutes = {
     };
   },
 
+  'PATCH /api/v1/notifications/:id/read': async ({ params }) => {
+    return { success: true, data: { id: params.id, read: true }, message: 'Notification marked as read.' };
+  },
+
+  'POST /api/v1/notifications/mark-all-read': async () => {
+    return { success: true, message: 'All notifications marked as read.' };
+  },
+
+  // ── Messages ─────────────────────────────────────────────────────────────────
+  'GET /api/v1/messages': async () => {
+    return {
+      success: true,
+      data: [
+        { id: '1', partner: 'Lawyer Audit Officer', lastMsg: 'I have attached coordinate survey validation.', time: '2h ago', unread: true },
+        { id: '2', partner: 'Seller Duplex Owner', lastMsg: 'GPS peg schedules verified.', time: '1d ago', unread: false },
+      ]
+    };
+  },
+
+  'POST /api/v1/messages': async ({ body }) => {
+    return {
+      success: true,
+      data: { sender: 'me', text: body?.text || '', time: 'Now' }
+    };
+  },
+
   // ── Users ───────────────────────────────────────────────────────────────────
-  'GET /users': async ({ query }) => {
+  'GET /api/v1/users': async ({ query }) => {
     const { search, role, status, verified, dateRange, page, limit } = query || {};
     let list = mockDb.users.find();
 
@@ -156,55 +201,89 @@ const mockRoutes = {
     return { success: true, ...paginate(list, page, limit) };
   },
 
-  'GET /users/:id': async ({ params }) => {
+  'GET /api/v1/users/:id': async ({ params }) => {
     const user = mockDb.users.findOne(u => u.id === params.id);
     if (!user) throw new Error('User not found.');
     return { success: true, data: user };
   },
 
-  'POST /users': async ({ body }) => {
-    const user = mockDb.users.insert(body);
-    return { success: true, data: user, message: 'User created successfully.' };
+  'POST /api/v1/users': async ({ body }) => {
+    const user = mockDb.users.insert({
+      ...body,
+      status: 'active',
+      verified: true
+    });
+    const tempPassword = "Staff@Mock123";
+    return { success: true, data: user, message: `Staff account created successfully. Temporary password: ${tempPassword}` };
   },
 
-  'PUT /users/:id': async ({ params, body }) => {
+  'PUT /api/v1/users/:id': async ({ params, body }) => {
     const updated = mockDb.users.update(params.id, body);
     if (!updated) throw new Error('User not found.');
     return { success: true, data: updated, message: 'User updated successfully.' };
   },
 
-  'PATCH /users/:id/status': async ({ params, body }) => {
+  'PATCH /api/v1/users/:id/status': async ({ params, body }) => {
     const updated = mockDb.users.update(params.id, { status: body.status });
     if (!updated) throw new Error('User not found.');
     return { success: true, data: updated, message: `User status changed to ${body.status}.` };
   },
 
-  'PATCH /users/:id/role': async ({ params, body }) => {
+  'POST /api/v1/users/:id/roles': async ({ params, body }) => {
+    const user = mockDb.users.findOne(u => u.id === params.id);
+    if (!user) throw new Error('User not found');
+    mockDb.users.update(params.id, { role: body.role });
+    return { success: true, data: { ...user, role: body.role } };
+  },
+
+  'DELETE /api/v1/users/:id/roles/:role': async ({ params }) => {
+    const user = mockDb.users.findOne(u => u.id === params.id);
+    if (!user) throw new Error('User not found');
+    // For simplicity in mock, removing a role just sets it to customer or removes it if we assume single role for now
+    mockDb.users.update(params.id, { role: 'CUSTOMER' });
+    return { success: true, message: 'Role removed' };
+  },
+
+  'PATCH /api/v1/users/:id/role': async ({ params, body }) => {
     const updated = mockDb.users.update(params.id, { role: body.role });
     if (!updated) throw new Error('User not found.');
     return { success: true, data: updated, message: `User role changed to ${body.role}.` };
   },
 
-  'DELETE /users/:id': async ({ params }) => {
+  'DELETE /api/v1/users/:id': async ({ params }) => {
     const success = mockDb.users.delete(params.id);
     if (!success) throw new Error('User not found.');
     return { success: true, message: 'User deleted successfully.' };
   },
 
-  'POST /users/:id/reset-password': async ({ params }) => {
+  'POST /api/v1/users/:id/reset-password': async ({ params }) => {
     const user = mockDb.users.findOne(u => u.id === params.id);
     if (!user) throw new Error('User not found.');
     return { success: true, message: `Password reset instructions sent to ${user.email}.` };
   },
 
-  'GET /users/:id/activity': async ({ params }) => {
+  'GET /api/v1/users/:id/activity': async ({ params }) => {
     const user = mockDb.users.findOne(u => u.id === params.id);
     if (!user) throw new Error('User not found.');
     return { success: true, data: user.recentActivity || [] };
   },
 
   // ── Buyers ──────────────────────────────────────────────────────────────────
-  'GET /buyers': async ({ query }) => {
+  'POST /api/v1/buyers': async () => {
+    const token = tokenStore.getAccess();
+    if (token && token.startsWith('mock-jwt-access-')) {
+       const userId = token.replace('mock-jwt-access-', '');
+       const user = mockDb.users.findOne(u => u.id === userId);
+       if (user) {
+          const newType = user.profileType === 'SELLER' ? 'BOTH' : 'BUYER';
+          mockDb.users.update(userId, { profileType: newType });
+          return { success: true, message: 'Buyer profile created.' };
+       }
+    }
+    return { success: true, message: 'Buyer profile created.' };
+  },
+
+  'GET /api/v1/buyers': async ({ query }) => {
     const { search, page, limit } = query || {};
     let list = mockDb.buyers.find();
     if (search) {
@@ -214,20 +293,34 @@ const mockRoutes = {
     return { success: true, ...paginate(list, page, limit) };
   },
 
-  'GET /buyers/:id': async ({ params }) => {
+  'GET /api/v1/buyers/:id': async ({ params }) => {
     const buyer = mockDb.buyers.findOne(b => b.id === params.id || b.userId === params.id);
     if (!buyer) throw new Error('Buyer profile not found.');
     return { success: true, data: buyer };
   },
 
-  'PUT /buyers/:id': async ({ params, body }) => {
+  'PUT /api/v1/buyers/:id': async ({ params, body }) => {
     const updated = mockDb.buyers.update(params.id, body);
     if (!updated) throw new Error('Buyer profile not found.');
     return { success: true, data: updated, message: 'Buyer profile updated.' };
   },
 
   // ── Sellers ─────────────────────────────────────────────────────────────────
-  'GET /sellers': async ({ query }) => {
+  'POST /api/v1/sellers': async () => {
+    const token = tokenStore.getAccess();
+    if (token && token.startsWith('mock-jwt-access-')) {
+       const userId = token.replace('mock-jwt-access-', '');
+       const user = mockDb.users.findOne(u => u.id === userId);
+       if (user) {
+          const newType = user.profileType === 'BUYER' ? 'BOTH' : 'SELLER';
+          mockDb.users.update(userId, { profileType: newType });
+          return { success: true, message: 'Seller profile created.' };
+       }
+    }
+    return { success: true, message: 'Seller profile created.' };
+  },
+
+  'GET /api/v1/sellers': async ({ query }) => {
     const { search, page, limit } = query || {};
     let list = mockDb.sellers.find();
     if (search) {
@@ -237,20 +330,23 @@ const mockRoutes = {
     return { success: true, ...paginate(list, page, limit) };
   },
 
-  'GET /sellers/:id': async ({ params }) => {
+  'GET /api/v1/sellers/:id': async ({ params }) => {
     const seller = mockDb.sellers.findOne(s => s.id === params.id || s.userId === params.id);
     if (!seller) throw new Error('Seller profile not found.');
     return { success: true, data: seller };
   },
 
-  'PUT /sellers/:id': async ({ params, body }) => {
+  'PUT /api/v1/sellers/:id': async ({ params, body }) => {
     const updated = mockDb.sellers.update(params.id, body);
     if (!updated) throw new Error('Seller profile not found.');
     return { success: true, data: updated, message: 'Seller profile updated.' };
   },
 
   // ── Properties ──────────────────────────────────────────────────────────────
-  'GET /properties': async ({ query }) => {
+  // Route for search specifically to avoid crashing the :id route
+  'GET /api/v1/properties/search': async (req) => mockRoutes['GET /api/v1/properties'](req),
+
+  'GET /api/v1/properties': async ({ query }) => {
     const { search, type, status, state, city, ownershipStatus, insuranceStatus, dateRegistered, ownerId, page, limit } = query || {};
     let list = mockDb.properties.find();
 
@@ -258,7 +354,7 @@ const mockRoutes = {
       const q = search.toLowerCase();
       list = list.filter(p => 
         p.title.toLowerCase().includes(q) || 
-        p.address.toLowerCase().includes(q) ||
+        (p.streetAddress || p.address).toLowerCase().includes(q) ||
         p.id.toLowerCase().includes(q) ||
         p.ownerName.toLowerCase().includes(q)
       );
@@ -279,35 +375,35 @@ const mockRoutes = {
     return { success: true, ...paginate(list, page, limit) };
   },
 
-  'GET /properties/:id': async ({ params }) => {
+  'GET /api/v1/properties/:id': async ({ params }) => {
     const property = mockDb.properties.findOne(p => p.id === params.id);
     if (!property) throw new Error('Property not found.');
     return { success: true, data: property };
   },
 
-  'POST /properties': async ({ body }) => {
+  'POST /api/v1/properties': async ({ body }) => {
     const property = mockDb.properties.insert(body);
     return { success: true, data: property, message: 'Property listed successfully.' };
   },
 
-  'PUT /properties/:id': async ({ params, body }) => {
+  'PUT /api/v1/properties/:id': async ({ params, body }) => {
     const updated = mockDb.properties.update(params.id, body);
     if (!updated) throw new Error('Property not found.');
     return { success: true, data: updated, message: 'Property updated successfully.' };
   },
 
-  'DELETE /properties/:id': async ({ params }) => {
+  'DELETE /api/v1/properties/:id': async ({ params }) => {
     const success = mockDb.properties.delete(params.id);
     if (!success) throw new Error('Property not found.');
     return { success: true, message: 'Property deleted successfully.' };
   },
 
-  'GET /properties/:id/documents': async ({ params }) => {
+  'GET /api/v1/properties/:id/documents': async ({ params }) => {
     const docs = mockDb.documents.find(d => d.propertyId === params.id);
     return { success: true, data: docs };
   },
 
-  'GET /properties/:id/trust-score': async ({ params }) => {
+  'GET /api/v1/properties/:id/trust-score': async ({ params }) => {
     let score = mockDb.trustScores.findOne(t => t.propertyId === params.id);
     if (!score) {
       score = mockDb.trustScores.insert({ propertyId: params.id, score: 75, level: 'Medium Risk', factors: [] });
@@ -316,7 +412,7 @@ const mockRoutes = {
   },
 
   // ── Verifications ───────────────────────────────────────────────────────────
-  'GET /verifications': async ({ query }) => {
+  'GET /api/v1/verifications': async ({ query }) => {
     const { status, search, officerId, priority, stage, date, state, page, limit } = query || {};
     let list = mockDb.verifications.find();
 
@@ -346,18 +442,18 @@ const mockRoutes = {
     return { success: true, ...paginate(list, page, limit) };
   },
 
-  'GET /verifications/:id': async ({ params }) => {
+  'GET /api/v1/verifications/reference/:id': async ({ params }) => {
     const verif = mockDb.verifications.findOne(v => v.id === params.id);
     if (!verif) throw new Error('Verification request not found.');
     return { success: true, data: verif };
   },
 
-  'POST /verifications': async ({ body }) => {
+  'POST /api/v1/verifications': async ({ body }) => {
     const verif = mockDb.verifications.insert(body);
     return { success: true, data: verif, message: 'Verification request submitted.' };
   },
 
-  'PATCH /verifications/:id/status': async ({ params, body }) => {
+  'PATCH /api/v1/verifications/:id/status': async ({ params, body }) => {
     const { status, checks, notes, officerId, officerName } = body || {};
     const updates = {};
     if (status) updates.status = status;
@@ -380,7 +476,36 @@ const mockRoutes = {
   },
 
   // ── Documents ───────────────────────────────────────────────────────────────
-  'GET /documents': async ({ query }) => {
+  
+  "GET /api/v1/documents/property/:propertyId": async ({ params, query }) => {
+    let list = mockDb.documents.find(d => d.propertyId === params.propertyId);
+    return { success: true, data: list, message: "Documents retrieved" };
+  },
+  "GET /api/v1/documents/seller/:sellerId": async ({ params, query }) => {
+    let list = mockDb.documents.find(d => d.sellerId === params.sellerId || d.ownerId === params.sellerId);
+    return { success: true, data: list, message: "Documents retrieved" };
+  },
+  "GET /api/v1/documents/verification/:id": async ({ params, query }) => {
+    let list = mockDb.documents.find(d => d.verificationId === params.id || d.verificationRequestId === params.id);
+    return { success: true, data: list, message: "Documents retrieved" };
+  },
+  "POST /api/v1/properties/:id/documents": async ({ params, body }) => {
+    const doc = mockDb.documents.insert({ ...body, propertyId: params.id, status: "pending" });
+    return { success: true, data: doc, message: "Document uploaded successfully." };
+  },
+  "DELETE /api/v1/properties/:id/documents/:documentId": async ({ params }) => {
+    const success = mockDb.documents.remove(d => d.id === params.documentId && d.propertyId === params.id);
+    if (!success) throw new Error("Document not found or access denied.");
+    return { success: true, message: "Document deleted successfully." };
+  },
+  "POST /api/v1/documents/:id/verify": async ({ params }) => {
+    const doc = mockDb.documents.findOne(d => d.id === params.id);
+    if (!doc) throw new Error("Document not found.");
+    const updated = mockDb.documents.update(params.id, { status: "verified" });
+    return { success: true, data: updated, message: "Document verified successfully." };
+  },
+
+  'GET /api/v1/documents': async ({ query }) => {
     const { search, type, status, state, propertyType, date, page, limit } = query || {};
     let list = mockDb.documents.find();
 
@@ -416,13 +541,13 @@ const mockRoutes = {
     return { success: true, ...paginate(list, page, limit) };
   },
 
-  'GET /documents/:id': async ({ params }) => {
+  'GET /api/v1/documents/:id': async ({ params }) => {
     const doc = mockDb.documents.findOne(d => d.id === params.id);
     if (!doc) throw new Error('Document not found.');
     return { success: true, data: doc };
   },
 
-  'POST /documents': async ({ body }) => {
+  'POST /api/v1/documents': async ({ body }) => {
     // Generate a clean mock document number and metadata if missing
     const docCount = mockDb.documents.find().length;
     const cleanBody = {
@@ -436,7 +561,7 @@ const mockRoutes = {
     return { success: true, data: doc, message: 'Document uploaded successfully.' };
   },
 
-  'PATCH /documents/:id/status': async ({ params, body }) => {
+  'PATCH /api/v1/documents/:id/status': async ({ params, body }) => {
     const { status, notes, officerId, officerName } = body || {};
     const updates = {};
     if (status) updates.status = status;
@@ -450,14 +575,33 @@ const mockRoutes = {
     return { success: true, data: doc, message: 'Document review status updated.' };
   },
 
-  'DELETE /documents/:id': async ({ params }) => {
+  'DELETE /api/v1/documents/:id': async ({ params }) => {
     const success = mockDb.documents.delete(params.id);
     if (!success) throw new Error('Document not found.');
     return { success: true, message: 'Document deleted successfully.' };
   },
 
   // ── Trust Scores ────────────────────────────────────────────────────────────
-  'GET /trust-scores': async ({ query }) => {
+  
+  "GET /api/v1/trust-scores/property/:id": async ({ params }) => {
+    let score = mockDb.trustScores.findOne(s => s.propertyId === params.id);
+    return { success: true, data: score };
+  },
+  "GET /api/v1/trust-scores/verification/:id": async ({ params }) => {
+    let score = mockDb.trustScores.findOne(s => s.verificationId === params.id);
+    return { success: true, data: score };
+  },
+  "POST /api/v1/trust-scores/calculate": async ({ body }) => {
+    let score = mockDb.trustScores.findOne(s => s.propertyId === body.propertyId);
+    if (score) {
+       score = mockDb.trustScores.update(score.id, { score: 95, grade: "A" });
+    } else {
+       score = mockDb.trustScores.insert({ propertyId: body.propertyId, score: 95, grade: "A" });
+    }
+    return { success: true, data: score };
+  },
+
+  'GET /api/v1/trust-scores': async ({ query }) => {
     const { page, limit, search, level } = query || {};
     let list = mockDb.trustScores.find();
     if (level) list = list.filter(t => t.level === level);
@@ -472,7 +616,7 @@ const mockRoutes = {
         status: p ? p.status : 'pending',
         type: p ? p.type : 'residential',
         state: p ? p.state : 'Lagos',
-        price: p ? p.price : 0,
+        price: p ? (p.estimatedValue ?? p.price ?? 0) : 0,
         insuranceStatus: p ? p.insuranceStatus : 'none'
       };
     });
@@ -490,13 +634,13 @@ const mockRoutes = {
     return { success: true, ...paginate(list, page, limit) };
   },
 
-  'GET /trust-scores/:id': async ({ params }) => {
+  'GET /api/v1/trust-scores/:id': async ({ params }) => {
     const score = mockDb.trustScores.findOne(t => t.propertyId === params.id || t.id === params.id);
     if (!score) throw new Error('Trust score record not found.');
     return { success: true, data: score };
   },
 
-  'POST /trust-scores/:id/recalculate': async ({ params }) => {
+  'POST /api/v1/trust-scores/:id/recalculate': async ({ params }) => {
     // Generate new score factors randomly for simulation
     const newScore = Math.floor(65 + Math.random() * 30);
     const updated = mockDb.trustScores.update(params.id, {
@@ -508,7 +652,20 @@ const mockRoutes = {
   },
 
   // ── Payments ────────────────────────────────────────────────────────────────
-  'GET /payments': async ({ query }) => {
+  
+  "GET /api/v1/payments/history": async ({ query }) => {
+    let list = mockDb.payments.findAll();
+    const { page = 1, limit = 10 } = query || {};
+    return { success: true, ...paginate(list, page, limit) };
+  },
+  "POST /api/v1/payments/:id/refund": async ({ params }) => {
+    const p = mockDb.payments.findOne(x => x.id === params.id || x.reference === params.id);
+    if (!p) throw new Error("Payment not found");
+    const updated = mockDb.payments.update(p.id, { status: "refunded" });
+    return { success: true, data: updated };
+  },
+
+  'GET /api/v1/payments': async ({ query }) => {
     const { userId, type, status, search, page, limit } = query || {};
     let list = mockDb.payments.find();
     if (userId) list = list.filter(p => p.userId === userId);
@@ -537,13 +694,13 @@ const mockRoutes = {
     return { success: true, ...paginate(list, page, limit) };
   },
 
-  'GET /payments/escrow': async ({ query }) => {
+  'GET /api/v1/payments/escrow': async ({ query }) => {
     const { page, limit, search, status } = query || {};
     const props = mockDb.properties.find();
     let escrows = props.filter((p, index) => index % 4 === 0).map((p, index) => {
       const buyerId = `USR-${200 + index}`;
       const buyerUser = mockDb.users.findOne(u => u.id === buyerId) || { name: `Client Buyer ${index + 1}` };
-      const amount = Math.floor(p.price * 0.1);
+      const amount = Math.floor((p.estimatedValue ?? p.price ?? 0) * 0.1);
       
       let releaseStatus = 'held';
       if (index % 3 === 1) releaseStatus = 'released';
@@ -581,18 +738,18 @@ const mockRoutes = {
     return { success: true, ...paginate(escrows, page, limit) };
   },
 
-  'PATCH /payments/escrow/:id/status': async ({ params, body }) => {
+  'PATCH /api/v1/payments/escrow/:id/status': async ({ params, body }) => {
     const { status } = body || {};
     return { success: true, message: `Escrow release status updated to ${status}.` };
   },
 
-  'GET /payments/:id': async ({ params }) => {
+  'GET /api/v1/payments/:id': async ({ params }) => {
     const payment = mockDb.payments.findOne(p => p.id === params.id);
     if (!payment) throw new Error('Payment record not found.');
     return { success: true, data: payment };
   },
 
-  'POST /payments': async ({ body }) => {
+  'POST /api/v1/payments': async ({ body }) => {
     // Generate simulated payment reference details
     const cleanBody = {
       ...body,
@@ -606,7 +763,7 @@ const mockRoutes = {
     return { success: true, data: payment, message: 'Payment processed successfully.' };
   },
 
-  'PATCH /payments/:id/status': async ({ params, body }) => {
+  'PATCH /api/v1/payments/:id/status': async ({ params, body }) => {
     const { status, refundAmount } = body || {};
     const updates = {};
     if (status) updates.status = status;
@@ -617,7 +774,14 @@ const mockRoutes = {
   },
 
   // ── Insurance ───────────────────────────────────────────────────────────────
-  'GET /insurance': async ({ query }) => {
+  
+  "GET /api/v1/insurance/policies/number/:policyNumber": async ({ params }) => {
+    let policy = mockDb.insurance.findOne(p => p.policyNumber === params.policyNumber);
+    if (!policy) throw new Error("Policy not found");
+    return { success: true, data: policy };
+  },
+
+  'GET /api/v1/insurance/policies/my': async ({ query }) => {
     const { userId, propertyId, status, search, page, limit } = query || {};
     let list = mockDb.insurancePolicies.find();
     if (userId) list = list.filter(p => p.userId === userId);
@@ -631,7 +795,7 @@ const mockRoutes = {
         propertyName: p ? p.title : 'Unknown Property Asset',
         ownerName: pol.userName || (p ? p.ownerName : 'Unknown Owner'),
         state: p ? p.state : 'Lagos',
-        price: p ? p.price : 0,
+        price: p ? (p.estimatedValue ?? p.price ?? 0) : 0,
       };
     });
 
@@ -648,13 +812,13 @@ const mockRoutes = {
     return { success: true, ...paginate(list, page, limit) };
   },
 
-  'GET /insurance/:id': async ({ params }) => {
+  'GET /api/v1/insurance/policies/:id': async ({ params }) => {
     const policy = mockDb.insurancePolicies.findOne(p => p.id === params.id);
     if (!policy) throw new Error('Insurance policy not found.');
     return { success: true, data: policy };
   },
 
-  'POST /insurance': async ({ body }) => {
+  'POST /api/v1/insurance/policies/quotes': async ({ body }) => {
     const cleanBody = {
       ...body,
       id: body.id || `POL-${100 + Math.floor(Math.random() * 900)}`,
@@ -667,7 +831,7 @@ const mockRoutes = {
     return { success: true, data: policy, message: 'Insurance policy issued.' };
   },
 
-  'PATCH /insurance/:id/renew': async ({ params, body }) => {
+  'PATCH /api/v1/insurance/policies/:id/renew': async ({ params, body }) => {
     const policy = mockDb.insurancePolicies.findOne(p => p.id === params.id);
     if (!policy) throw new Error('Insurance policy not found.');
 
@@ -680,15 +844,21 @@ const mockRoutes = {
     return { success: true, data: updated, message: 'Insurance policy renewed successfully.' };
   },
 
-  'PATCH /insurance/:id/status': async ({ params, body }) => {
+  'POST /api/v1/insurance/policies/:id/activate': async ({ params, body }) => {
     const { status } = body || {};
-    const updated = mockDb.insurancePolicies.update(params.id, { status });
+    const updated = mockDb.insurancePolicies.update(params.id, { status: 'active' });
     if (!updated) throw new Error('Insurance policy not found.');
     return { success: true, data: updated, message: 'Insurance policy status updated.' };
   },
 
+  'POST /api/v1/insurance/policies/:id/cancel': async ({ params, body }) => {
+    const updated = mockDb.insurancePolicies.update(params.id, { status: 'cancelled' });
+    if (!updated) throw new Error('Insurance policy not found.');
+    return { success: true, data: updated, message: 'Insurance policy cancelled.' };
+  },
+
   // ── Claims ──────────────────────────────────────────────────────────────────
-  'GET /claims': async ({ query }) => {
+  'GET /api/v1/insurance/claims/my': async ({ query }) => {
     const { userId, propertyId, status, search, page, limit } = query || {};
     let list = mockDb.claims.find();
     if (userId) list = list.filter(c => c.userId === userId);
@@ -720,13 +890,13 @@ const mockRoutes = {
     return { success: true, ...paginate(list, page, limit) };
   },
 
-  'GET /claims/:id': async ({ params }) => {
+  'GET /api/v1/insurance/claims/:id': async ({ params }) => {
     const claim = mockDb.claims.findOne(c => c.id === params.id);
     if (!claim) throw new Error('Insurance claim not found.');
     return { success: true, data: claim };
   },
 
-  'POST /claims': async ({ body }) => {
+  'POST /api/v1/insurance/claims': async ({ body }) => {
     const cleanBody = {
       ...body,
       id: body.id || `CLM-${100 + Math.floor(Math.random() * 900)}`,
@@ -737,22 +907,32 @@ const mockRoutes = {
     return { success: true, data: claim, message: 'Claim submitted successfully.' };
   },
 
-  'PATCH /claims/:id/status': async ({ params, body }) => {
-    const { status, notes, officerId, officerName } = body || {};
-    const updates = {};
-    if (status) updates.status = status;
-    if (notes) updates.notes = notes;
-    if (officerId) {
-      updates.officerId = officerId;
-      updates.officerName = officerName;
-    }
-    const updated = mockDb.claims.update(params.id, updates);
+  'POST /api/v1/insurance/claims/:id/review': async ({ params, body }) => {
+    const updated = mockDb.claims.update(params.id, { status: 'under-review' });
+    if (!updated) throw new Error('Insurance claim not found.');
+    return { success: true, data: updated, message: `Claim status changed.` };
+  },
+
+  'POST /api/v1/insurance/claims/:id/approve': async ({ params, body }) => {
+    const updated = mockDb.claims.update(params.id, { status: 'approved' });
+    if (!updated) throw new Error('Insurance claim not found.');
+    return { success: true, data: updated, message: `Claim status changed.` };
+  },
+
+  'POST /api/v1/insurance/claims/:id/reject': async ({ params, body }) => {
+    const updated = mockDb.claims.update(params.id, { status: 'rejected' });
+    if (!updated) throw new Error('Insurance claim not found.');
+    return { success: true, data: updated, message: `Claim status changed.` };
+  },
+
+  'POST /api/v1/insurance/claims/:id/settle': async ({ params, body }) => {
+    const updated = mockDb.claims.update(params.id, { status: 'paid' });
     if (!updated) throw new Error('Insurance claim not found.');
     return { success: true, data: updated, message: `Claim status changed.` };
   },
 
   // ── Reports ─────────────────────────────────────────────────────────────────
-  'GET /reports': async ({ query }) => {
+  'GET /api/v1/reports': async ({ query }) => {
     const { propertyId, type, page, limit } = query || {};
     let list = mockDb.reports.find();
     if (propertyId) list = list.filter(r => r.propertyId === propertyId);
@@ -761,28 +941,28 @@ const mockRoutes = {
     return { success: true, ...paginate(list, page, limit) };
   },
 
-  'GET /reports/:id': async ({ params }) => {
+  'GET /api/v1/reports/:id': async ({ params }) => {
     const report = mockDb.reports.findOne(r => r.id === params.id);
     if (!report) throw new Error('Report not found.');
     return { success: true, data: report };
   },
 
-  'POST /reports': async ({ body }) => {
+  'POST /api/v1/reports': async ({ body }) => {
     const report = mockDb.reports.insert(body);
     return { success: true, data: report, message: 'Report generated successfully.' };
   },
 
   // ── Admin ───────────────────────────────────────────────────────────────────
-  'GET /admin/settings': async () => {
+  'GET /api/v1/admin/settings': async () => {
     return { success: true, data: mockDb.getSettings() };
   },
 
-  'PUT /admin/settings': async ({ body }) => {
+  'PUT /api/v1/admin/settings': async ({ body }) => {
     const updated = mockDb.updateSettings(body);
     return { success: true, data: updated, message: 'System settings updated.' };
   },
 
-  'GET /admin/audit-logs': async ({ query }) => {
+  'GET /api/v1/admin/audit-logs': async ({ query }) => {
     const { search, page, limit } = query || {};
     let list = mockDb.auditLogs.find();
     if (search) {
@@ -792,7 +972,7 @@ const mockRoutes = {
     return { success: true, ...paginate(list, page, limit) };
   },
 
-  'GET /admin/dashboard-stats': async () => {
+  'GET /api/v1/admin/dashboard-stats': async () => {
     const allUsers = mockDb.users.find();
     const allProps = mockDb.properties.find();
     const allVerifs = mockDb.verifications.find();
@@ -866,7 +1046,7 @@ function matchRoute(method, urlString) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Intercepting Client Abstraction
+// Intercepting Client Abstraction (Hybrid Mode)
 // ─────────────────────────────────────────────────────────────────────────────
 async function request(method, path, { body, params } = {}) {
   // If query params are passed in opts, build search query
@@ -878,28 +1058,64 @@ async function request(method, path, { body, params } = {}) {
     if (qStr) url += `?${qStr}`;
   }
 
-  if (USE_MOCK) {
-    await delay();
+  const clientMethod = httpClient[method.toLowerCase()];
+  if (!clientMethod) throw new Error(`HTTP Client method ${method} not supported`);
+
+  try {
+    const response = await clientMethod(path, { body, params });
+    
+    // Check if backend returned empty data (only for GET requests)
+    const isArrayEmpty = Array.isArray(response) && response.length === 0;
+    const isDataArrayEmpty = response && response.data && Array.isArray(response.data) && response.data.length === 0;
+    const isDataNull = response && response.data === null;
+    
+    if (method === 'GET' && (!response || isArrayEmpty || isDataArrayEmpty || isDataNull)) {
+      throw new Error("Backend returned empty data");
+    }
+
+    const serviceName = path.split('/')[1] || path;
+    console.log(`[${serviceName}] Loaded from BACKEND`);
+    
+    // Normalize response to match expected frontend structure if backend structure differs
+    if (response && response.success === undefined) {
+      // If no success field, assume success because res.ok was true in httpClient
+      return { 
+        success: true, 
+        data: response.data !== undefined ? response.data : response,
+        message: response.message || 'Success'
+      };
+    }
+    
+    return response;
+  } catch (err) {
+    // MUST NOT fallback to mock for mutations (POST, PUT, PATCH, DELETE)
+    // If saving or updating data fails, we must see the real error!
+    if (method !== 'GET') {
+      throw err;
+    }
+
+    const serviceName = path.split('/')[1] || path;
+    console.warn(`Backend unavailable or empty for ${method} ${path}, using mock data. Error: ${err.message}`);
+    console.log(`[${serviceName}] Loaded from MOCK`);
+    
+    // Fallback to Mock Data
     const route = matchRoute(method, url);
     if (route) {
+      await delay(); // simulate network latency for mock
       try {
         const response = await route.handler({ body, params: route.params, query: route.query });
         return response;
-      } catch (err) {
-        const error = new Error(err.message || 'API request failed');
+      } catch (mockErr) {
+        const error = new Error(mockErr.message || 'API request failed');
         error.status = 400;
         throw error;
       }
     }
-    const err = new Error(`Mock Handler not found for ${method} ${path}`);
-    err.status = 404;
-    throw err;
+    
+    const notFoundErr = new Error(`Mock Handler not found for ${method} ${path}`);
+    notFoundErr.status = 404;
+    throw notFoundErr;
   }
-
-  // Real connection fallback
-  const clientMethod = httpClient[method.toLowerCase()];
-  if (!clientMethod) throw new Error(`HTTP Client method ${method} not supported`);
-  return clientMethod(path, { body, params });
 }
 
 export const apiClient = {
@@ -908,6 +1124,9 @@ export const apiClient = {
   put:    (path, opts) => request('PUT',    path, opts),
   patch:  (path, opts) => request('PATCH',  path, opts),
   delete: (path, opts) => request('DELETE', path, opts),
+  tokenStore: httpClient.tokenStore,
 };
+
+export const tokenStore = httpClient.tokenStore;
 
 export default apiClient;

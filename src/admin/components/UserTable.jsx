@@ -9,6 +9,7 @@ const COLUMNS = [
   { key: 'email',      label: 'Email',       sortable: true },
   { key: 'phone',      label: 'Phone',       sortable: false },
   { key: 'role',       label: 'Role',        sortable: true },
+  { key: 'profileType',label: 'Profile',     sortable: true },
   { key: 'status',     label: 'Status',      sortable: true },
   { key: 'verified',   label: 'Verified',    sortable: true },
   { key: 'lastLogin',  label: 'Last Login',  sortable: true },

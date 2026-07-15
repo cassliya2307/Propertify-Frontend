@@ -19,6 +19,7 @@ import LoginPage from './components/pages/LoginPage.jsx';
 import RegisterPage from './components/pages/RegisterPage.jsx';
 import DashboardPage from './components/pages/DashboardPage.jsx';
 import VerifyEmailPage from './components/pages/VerifyEmailPage.jsx';
+import OnboardingPage from './components/pages/OnboardingPage.jsx';
 
 // Admin Components
 import AdminLayout from './admin/layout/AdminLayout.jsx';
@@ -141,7 +142,7 @@ function PortalPageLoader() {
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px' }}>
         <div style={{ width: '40px', height: '40px', border: '3px solid #e2e8f0', borderTopColor: '#2563eb', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
         <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-        <span style={{ fontSize: '13px', color: '#64748b', fontWeight: 500 }}>Loading PROPERTYIFY...</span>
+        <span style={{ fontSize: '13px', color: '#64748b', fontWeight: 500 }}>Loading PROPERTIFY...</span>
       </div>
     </div>
   );
@@ -185,9 +186,13 @@ function App() {
           />
           <Route 
             path="/verify-email" 
+            element={<VerifyEmailPage />} 
+          />
+          <Route 
+            path="/onboarding" 
             element={
               <ProtectedRoute>
-                <VerifyEmailPage />
+                <OnboardingPage />
               </ProtectedRoute>
             } 
           />

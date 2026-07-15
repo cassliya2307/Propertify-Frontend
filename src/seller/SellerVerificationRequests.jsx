@@ -15,7 +15,7 @@ function SellerVerificationRequests() {
       try {
         const res = await verificationService.list({ limit: 100 });
         if (res.success) {
-          setVerifications(res.data || []);
+          setVerifications(res.data?.content || res.data || []);
           if (res.data?.length > 0) {
             setSelectedVer(res.data[0]);
           }
@@ -161,7 +161,7 @@ function SellerVerificationRequests() {
                     </div>
                     <div className={styles.timelineContent}>
                       <strong>Step 5: Audit Completed</strong>
-                      <p>Asset verified under PROPERTYIFY trust metrics guarantees.</p>
+                      <p>Asset verified under PROPERTIFY trust metrics guarantees.</p>
                     </div>
                   </div>
                 </div>

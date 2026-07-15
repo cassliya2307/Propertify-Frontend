@@ -1,4 +1,4 @@
-// CertificateCard.jsx — PROPERTYIFY Land Registry Portal
+// CertificateCard.jsx — PROPERTIFY Land Registry Portal
 import React from 'react';
 import styles from './CertificateCard.module.css';
 

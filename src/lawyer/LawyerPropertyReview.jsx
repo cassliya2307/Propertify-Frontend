@@ -51,7 +51,7 @@ function LawyerPropertyReview() {
           <div className={styles.leftCol}>
             <div className={styles.card}>
               <h3 className={styles.propTitle}>{property.title}</h3>
-              <p className={styles.address}>📍 {property.address || `${property.city}, ${property.state}`}</p>
+              <p className={styles.address}>📍 {(property.streetAddress || property.address) || `${property.city}, ${property.state}`}</p>
               
               <div className={styles.specs}>
                 <div className={styles.spec}>
@@ -64,7 +64,7 @@ function LawyerPropertyReview() {
                 </div>
                 <div className={styles.spec}>
                   <label>Valuation Amount</label>
-                  <strong>₦{Number(property.price).toLocaleString()}</strong>
+                  <strong>₦{Number((property.estimatedValue ?? property.price ?? 0)).toLocaleString()}</strong>
                 </div>
               </div>
             </div>
@@ -109,7 +109,7 @@ function LawyerPropertyReview() {
               <div className={styles.contextItem}>
                 <label>Prospective Buyer</label>
                 <strong>Buyer Escrow Client</strong>
-                <span>Escrow Status: Funded (NGN {Number(property.price).toLocaleString()})</span>
+                <span>Escrow Status: Funded (NGN {Number((property.estimatedValue ?? property.price ?? 0)).toLocaleString()})</span>
               </div>
             </div>
 

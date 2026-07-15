@@ -1,22 +1,28 @@
 import { useState } from 'react';
+import { ROLES, ROLE_LABELS } from '../../constants/index.js';
 import styles from './AssignRoleModal.module.css';
 
-const ROLES = [
-  { value: 'admin', label: 'Platform Admin' },
-  { value: 'officer', label: 'Verification Officer' },
-  { value: 'customer', label: 'Customer' }
+const ASSIGNABLE_ROLES = [
+  ROLES.ADMIN,
+  ROLES.OFFICER,
+  ROLES.INSPECTOR,
+  ROLES.LAWYER,
+  ROLES.REGISTRY
 ];
 
-function AssignRoleModal({ user, onClose, onSave }) {
-  const [role, setRole] = useState(user?.role || 'customer');
+function AssignRoleModal({ user, onClose, onSave, onRemove }) {
+  const [actionType, setActionType] = useState('assign');
+  const [role, setRole] = useState(ASSIGNABLE_ROLES[0]);
   const [isSaving, setIsSaving] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSaving(true);
-    // Simulate minor network delay
-    await new Promise(r => setTimeout(r, 450));
-    onSave(user.id, role);
+    if (actionType === 'assign') {
+      await onSave(user.id, role);
+    } else {
+      await onRemove(user.id, role);
+    }
     setIsSaving(false);
   };
 
@@ -32,8 +38,8 @@ function AssignRoleModal({ user, onClose, onSave }) {
               </svg>
             </div>
             <div>
-              <h2 className={styles.title}>Assign User Role</h2>
-              <p className={styles.subtitle}>Select the permission tier for {user.name}</p>
+              <h2 className={styles.title}>Manage User Roles</h2>
+              <p className={styles.subtitle}>Assign or remove a role for {user.name}</p>
             </div>
           </div>
           <button className={styles.closeBtn} onClick={onClose} aria-label="Close">
@@ -55,15 +61,28 @@ function AssignRoleModal({ user, onClose, onSave }) {
             </div>
 
             <div className={styles.field}>
-              <label htmlFor="role-select">Select New Role</label>
+              <label htmlFor="action-select">Action</label>
+              <select
+                id="action-select"
+                value={actionType}
+                onChange={e => setActionType(e.target.value)}
+                className={styles.select}
+              >
+                <option value="assign">Assign Role</option>
+                <option value="remove">Remove Role</option>
+              </select>
+            </div>
+
+            <div className={styles.field}>
+              <label htmlFor="role-select">Select Role</label>
               <select
                 id="role-select"
                 value={role}
                 onChange={e => setRole(e.target.value)}
                 className={styles.select}
               >
-                {ROLES.map(r => (
-                  <option key={r.value} value={r.value}>{r.label}</option>
+                {ASSIGNABLE_ROLES.map(r => (
+                  <option key={r} value={r}>{ROLE_LABELS[r] || r}</option>
                 ))}
               </select>
             </div>
@@ -75,7 +94,7 @@ function AssignRoleModal({ user, onClose, onSave }) {
               Cancel
             </button>
             <button type="submit" className={styles.saveBtn} disabled={isSaving}>
-              {isSaving ? 'Saving...' : 'Update Role'}
+              {isSaving ? 'Processing...' : actionType === 'assign' ? 'Assign Role' : 'Remove Role'}
             </button>
           </div>
         </form>

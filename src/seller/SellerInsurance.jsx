@@ -13,7 +13,7 @@ function SellerInsurance() {
       setIsLoading(true);
       try {
         const res = await insuranceService.list({ limit: 100 });
-        if (res.success) setPolicies(res.data || []);
+        if (res.success) setPolicies(res.data?.content || res.data || []);
       } catch (err) {
         console.error(err);
       } finally {

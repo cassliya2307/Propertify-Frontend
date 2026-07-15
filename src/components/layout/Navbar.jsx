@@ -67,7 +67,7 @@ function Navbar() {
           {!isAuthenticated ? (
             <>
               <button type="button" className="btn btn-secondary" onClick={handleSignIn}>
-                Sign In
+                login
               </button>
               <button 
                 type="button" 

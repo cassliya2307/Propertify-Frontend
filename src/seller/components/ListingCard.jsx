@@ -6,17 +6,19 @@ export default function ListingCard({ listing, onEdit, onDelete, onViewDetails }
     title,
     city,
     state,
-    price,
-    status = 'active',
+    estimatedValue,
+    price, // fallback if price is present in mock
+    status = 'DRAFT',
     trustScore = 80,
-    verificationStatus = 'pending',
     viewsCount = 120,
     favoritesCount = 14,
     offersCount = 3,
-    images
+    documents
   } = listing;
 
-  const coverImg = images && images.length > 0 ? images[0] : '/src/assets/hero-house.jpg';
+  const displayPrice = estimatedValue ?? price ?? 0;
+  // If property has documents, we can consider it having images in the future, for now placeholder
+  const coverImg = '/src/assets/hero-house.jpg';
 
   return (
     <div className={styles.card}>
@@ -32,8 +34,8 @@ export default function ListingCard({ listing, onEdit, onDelete, onViewDetails }
         <p className={styles.location}>{city}, {state}</p>
 
         <div className={styles.priceRow}>
-          <strong className={styles.price}>₦{Number(price).toLocaleString()}</strong>
-          <span className={styles.idLabel}>ID: #{id}</span>
+          <strong className={styles.price}>₦{Number(displayPrice).toLocaleString()}</strong>
+          <span className={styles.idLabel}>ID: #{id?.slice(0,8)}</span>
         </div>
 
         {/* Quality Badges */}
@@ -44,8 +46,8 @@ export default function ListingCard({ listing, onEdit, onDelete, onViewDetails }
           </div>
           <div className={styles.verBadge}>
             <span className={styles.verLabel}>Verification</span>
-            <span className={`${styles.verVal} ${styles[`ver_${verificationStatus.toLowerCase()}`]}`}>
-              {verificationStatus}
+            <span className={`${styles.verVal} ${styles[`ver_${status.toLowerCase()}`]}`}>
+              {status}
             </span>
           </div>
         </div>

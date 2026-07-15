@@ -39,8 +39,8 @@ function CreatePolicyModal({ onClose, onSave }) {
     setPropertyId(nextPropId);
     const p = properties.find(item => item.id === nextPropId);
     if (p) {
-      setCoverageLimit(p.price.toString());
-      setAnnualPremium(Math.floor(p.price * 0.001).toString());
+      setCoverageLimit((p.estimatedValue ?? p.price ?? 0).toString());
+      setAnnualPremium(Math.floor((p.estimatedValue ?? p.price ?? 0) * 0.001).toString());
     }
   };
 

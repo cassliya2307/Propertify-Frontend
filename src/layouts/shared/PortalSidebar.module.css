@@ -65,6 +65,53 @@
   white-space: nowrap;
 }
 
+/* Workspace Switcher */
+.workspaceSwitcher {
+  padding: 12px 20px;
+  border-bottom: 1px solid #E5E5E5;
+}
+
+.sidebar.collapsed .workspaceSwitcher {
+  padding: 12px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.workspaceSelect {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #E5E5E5;
+  background-color: #F8FAFC;
+  font-size: 13px;
+  font-weight: 500;
+  color: #0F172A;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.workspaceSelect:focus, .workspaceSelect:hover {
+  border-color: var(--color-primary, #14532d);
+}
+
+.workspaceIconBtn {
+  background: none;
+  border: none;
+  color: #525252;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.workspaceIconBtn:hover {
+  background-color: #FAFAFA;
+  color: var(--color-primary, #14532d);
+}
+
 /* Nav */
 .nav {
   flex: 1;
