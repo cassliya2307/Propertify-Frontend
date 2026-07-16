@@ -77,8 +77,12 @@ function PropertyRow({ property, onView, onEdit, onAssignVerification, onViewDoc
 
       {/* Property Type */}
       <td className={styles.typeCell}>
-        <span className={`${styles.typeBadge} ${styles[property.type] || ''}`}>
-          {property.type.charAt(0).toUpperCase() + property.type.slice(1)}
+        <span className={`${styles.typeBadge} ${styles[property.type || property.propertyType] || ''}`}>
+          {(() => {
+            const typeStr = property.type || property.propertyType || 'unknown';
+            if (typeof typeStr !== 'string') return 'Unknown';
+            return typeStr.charAt(0).toUpperCase() + typeStr.slice(1);
+          })()}
         </span>
       </td>
 

@@ -108,7 +108,8 @@ function PropertiesPage() {
     try {
       const res = await propertiesService.list({ limit: 1000 });
       if (res.success) {
-        setAllPropsForStats(res.data || []);
+        const propData = Array.isArray(res.data) ? res.data : (res.data?.content || []);
+        setAllPropsForStats(propData);
       }
     } catch (err) {
       console.error(err);
@@ -130,7 +131,8 @@ function PropertiesPage() {
         limit: 1000,
       });
       if (res.success) {
-        setProperties(res.data || []);
+        const propData = Array.isArray(res.data) ? res.data : (res.data?.content || []);
+        setProperties(propData);
       }
     } catch (err) {
       showToast(err.message || 'Failed to load properties list.', 'error');

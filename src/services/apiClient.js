@@ -1077,6 +1077,15 @@ async function request(method, path, { body, params } = {}) {
     console.log(`[${serviceName}] Loaded from BACKEND`);
     
     // Normalize response to match expected frontend structure if backend structure differs
+    
+    // 1. Unwrap Spring Boot PagedResponse (pagination wrapper)
+    if (response && response.data && response.data.content && Array.isArray(response.data.content)) {
+      response.data = response.data.content;
+    } else if (response && response.content && Array.isArray(response.content)) {
+      response.data = response.content;
+    }
+
+    // 2. Ensure ApiResponse wrapper exists
     if (response && response.success === undefined) {
       // If no success field, assume success because res.ok was true in httpClient
       return { 
