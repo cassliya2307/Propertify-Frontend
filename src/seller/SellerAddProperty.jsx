@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { propertiesService } from '../services/index.js';
+import { propertiesService, verificationService } from '../services/index.js';
 import PortalHeader from '../portal/PortalHeader.jsx';
 import styles from './SellerAddProperty.module.css';
 
@@ -17,6 +17,7 @@ function SellerAddProperty() {
   const [bedrooms, setBedrooms] = useState('');
   const [bathrooms, setBathrooms] = useState('');
   const [yearBuilt, setYearBuilt] = useState('');
+  const [propertyImage, setPropertyImage] = useState(null);
   
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -51,7 +52,37 @@ function SellerAddProperty() {
         yearBuilt: yearBuilt ? parseInt(yearBuilt, 10) : null
       });
       if (res.success) {
-        alert('Property listing registered successfully under review.');
+        const propertyId = res.data?.id || res.data;
+        
+        // Upload image if provided
+        if (propertyImage) {
+          try {
+            const formData = new FormData();
+            formData.append('documentType', 'PROPERTY_IMAGE');
+            formData.append('documentName', 'Property Main Image');
+            formData.append('file', propertyImage);
+            await propertiesService.uploadDocument(propertyId, formData);
+          } catch (uploadErr) {
+            console.error('Failed to upload image', uploadErr);
+            alert('Property created but failed to upload image. You can try uploading it later from your dashboard.');
+          }
+        }
+
+        if (confirm('Property draft created successfully.\n\nWould you like to pay the verification fee now to submit it for listing?')) {
+          try {
+            await verificationService.create({
+              propertyId,
+              propertyName: title,
+              status: 'pending',
+              notes: 'Seller paid and submitted for verification upon creation.'
+            });
+            alert('Verification fee paid and request submitted!');
+          } catch (verErr) {
+            alert('Failed to submit verification request. You can try again from your properties dashboard.');
+          }
+        } else {
+          alert('Property saved as draft. You must verify it before it can be listed.');
+        }
         navigate('/seller/properties');
       } else {
         setError(res.message || 'Failed to register property listing.');
@@ -188,6 +219,19 @@ function SellerAddProperty() {
                 placeholder="e.g. 6"
                 value={bathrooms}
                 onChange={e => setBathrooms(e.target.value)}
+              />
+            </div>
+
+            <div className={styles.field} style={{ gridColumn: 'span 2' }}>
+              <label>Property Picture</label>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={e => {
+                  if (e.target.files && e.target.files.length > 0) {
+                    setPropertyImage(e.target.files[0]);
+                  }
+                }}
               />
             </div>
           </div>

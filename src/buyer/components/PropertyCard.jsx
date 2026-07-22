@@ -13,16 +13,20 @@ export default function PropertyCard({ property, onSave, isSaved, onViewDetails,
     trustScore,
     status,
     insuranceStatus,
-    images
+    images,
+    documents
   } = property;
 
   const displayPrice = estimatedValue ?? price ?? 0;
+  
+  const propertyImageDoc = documents?.find(doc => doc.documentType === 'PROPERTY_IMAGE' || doc.type === 'PROPERTY_IMAGE');
+  const coverImg = images?.[0] || propertyImageDoc?.fileUrl || propertyImageDoc?.url || propertyImageDoc?.downloadUrl || 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80';
 
   return (
     <div className={styles.card}>
       <div className={styles.imageWrapper}>
         <img
-          src={images?.[0] || 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80'}
+          src={coverImg}
           alt={title}
           className={styles.image}
           loading="lazy"

@@ -76,6 +76,7 @@ const BUYER_NAV_ITEMS = [
   { label: 'Saved Properties', path: '/buyer/saved', icon: SavedIcon },
   { label: 'Purchase Requests', path: '/buyer/purchases', icon: PurchaseIcon },
   { label: 'Verification Status', path: '/buyer/verifications', icon: VerificationIcon },
+  { label: 'Verify External', path: '/buyer/verify-external', icon: VerificationIcon },
   { label: 'Trust Score', path: '/buyer/trust-score', icon: TrustIcon },
   { label: 'Documents', path: '/buyer/documents', icon: DocumentIcon },
   { label: 'Payments', path: '/buyer/payments', icon: PaymentIcon },
@@ -96,6 +97,11 @@ function BuyerPortal() {
       label: 'Upload Deed',
       icon: DocumentIcon,
       onClick: () => { window.location.href = '/buyer/documents'; }
+    },
+    {
+      label: 'Verify External',
+      icon: VerificationIcon,
+      onClick: () => { window.location.href = '/buyer/verify-external'; }
     }
   ];
 

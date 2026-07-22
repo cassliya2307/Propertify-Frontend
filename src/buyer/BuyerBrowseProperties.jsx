@@ -1,11 +1,13 @@
 import { useState, useEffect, useMemo } from 'react';
-import { propertiesService, verificationService } from '../services/index.js';
+import { propertiesService, verificationService, paymentsService } from '../services/index.js';
+import { useAuth } from '../contexts/AuthContext.jsx';
 import PortalHeader from '../portal/PortalHeader.jsx';
 import { PortalEmptyState, PortalLoadingSkeleton } from '../portal/index.js';
 import PropertyCard from './components/PropertyCard.jsx';
 import styles from './BuyerBrowseProperties.module.css';
 
 function BuyerBrowseProperties() {
+  const { user } = useAuth();
   const [properties, setProperties] = useState([]);
   const [search, setSearch] = useState('');
   const [minPrice, setMinPrice] = useState('');
@@ -65,19 +67,38 @@ function BuyerBrowseProperties() {
     setTimeout(() => setToast(''), 3000);
   };
 
-  const handleRequestVerification = async (prop) => {
+  const handlePurchase = async (prop) => {
+    if (!confirm(`Are you sure you want to purchase ${prop.title}?`)) return;
+    setIsLoading(true);
     try {
-      await verificationService.create({
-        propertyId: prop.id,
-        propertyName: prop.title,
-        status: 'pending',
-        notes: 'Buyer requested validation check.'
+      const res = await paymentsService.create({
+        purpose: 'PROPERTY_PURCHASE',
+        entityId: prop.id,
+        amount: prop.estimatedValue || 1000000, // fallback amount if not set
+        customerEmail: user?.email || 'buyer@propertify.com',
+        userId: user?.id || 'mock-user-id'
       });
-      triggerToast(`Verification request sent for ${prop.title}!`);
+      if (res.success && res.data?.paymentReference) {
+        await paymentsService.simulateWebhook({
+          event: 'charge.success',
+          reference: res.data.paymentReference,
+          providerReference: 'mock_tx_' + Date.now(),
+          channel: 'card'
+        });
+        alert('Property purchase completed successfully!');
+        window.location.reload();
+      } else {
+        alert('Failed to initiate purchase.');
+      }
     } catch (err) {
-      alert('Verification request failed.');
+      console.error(err);
+      alert('Error during purchase flow.');
+    } finally {
+      setIsLoading(false);
     }
   };
+
+
 
   const handleRequestInspection = (prop) => {
     alert(`Inspection session requested for property ${prop.title}. A Verification Officer will be assigned soon.`);
@@ -200,9 +221,15 @@ function BuyerBrowseProperties() {
                         </button>
                         <button
                           className={styles.verifyBtn}
-                          onClick={() => handleRequestVerification(p)}
+                          onClick={() => handlePurchase(p)}
                         >
-                          Verify Asset
+                          Purchase
+                        </button>
+                        <button
+                          className={styles.verifyBtn}
+                          onClick={() => alert('Generating Insurance Quote...')}
+                        >
+                          Insurance Quote
                         </button>
                         <button
                           className={styles.inspectBtn}

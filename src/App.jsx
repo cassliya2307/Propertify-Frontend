@@ -62,6 +62,7 @@ const BuyerSupport             = lazy(() => import('./buyer/BuyerSupport.jsx'));
 const BuyerSettings            = lazy(() => import('./buyer/BuyerSettings.jsx'));
 const BuyerTrustScore          = lazy(() => import('./buyer/BuyerTrustScore.jsx'));
 const BuyerNotifications       = lazy(() => import('./buyer/BuyerNotifications.jsx'));
+const BuyerVerifyExternal      = lazy(() => import('./buyer/BuyerVerifyExternal.jsx'));
 
 // Seller Portal Layout (eager)
 import SellerPortal from './seller/SellerPortal.jsx';
@@ -244,6 +245,7 @@ function App() {
             <Route path="saved" element={<BuyerSavedProperties />} />
             <Route path="purchases" element={<BuyerPurchaseRequests />} />
             <Route path="verifications" element={<BuyerVerificationStatus />} />
+            <Route path="verify-external" element={<BuyerVerifyExternal />} />
             <Route path="trust-score" element={<BuyerTrustScore />} />
             <Route path="documents" element={<BuyerDocuments />} />
             <Route path="payments" element={<BuyerPayments />} />

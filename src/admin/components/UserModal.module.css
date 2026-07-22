@@ -93,6 +93,14 @@
   color: #DC2626;
 }
 
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
 /* Body */
 .body {
   padding: 24px 28px;

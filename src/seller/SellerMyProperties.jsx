@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { propertiesService } from '../services/index.js';
+import { propertiesService, verificationService } from '../services/index.js';
 import PortalHeader from '../portal/PortalHeader.jsx';
 import { PortalEmptyState, PortalLoadingSkeleton } from '../portal/index.js';
 import ListingCard from './components/ListingCard.jsx';
@@ -48,6 +48,22 @@ function SellerMyProperties() {
     alert(`Viewing detail overview audit page for listing ID: ${id}`);
   };
 
+  const handleRequestVerification = async (id, title) => {
+    if (!confirm(`Are you sure you want to pay the verification fee and submit ${title} for verification?`)) return;
+    try {
+      await verificationService.create({
+        propertyId: id,
+        propertyName: title,
+        status: 'pending',
+        notes: 'Seller paid and submitted for verification.'
+      });
+      alert(`Verification fee paid. Request submitted for ${title}!`);
+      loadProperties(); // Reload properties
+    } catch (err) {
+      alert('Verification request failed.');
+    }
+  };
+
   return (
     <div className={styles.container}>
       <PortalHeader
@@ -78,6 +94,7 @@ function SellerMyProperties() {
               onEdit={handleEdit}
               onDelete={handleDelete}
               onViewDetails={handleViewDetails}
+              onRequestVerification={handleRequestVerification}
             />
           ))}
         </div>

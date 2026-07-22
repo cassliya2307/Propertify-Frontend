@@ -1,6 +1,6 @@
 import styles from './ListingCard.module.css';
 
-export default function ListingCard({ listing, onEdit, onDelete, onViewDetails }) {
+export default function ListingCard({ listing, onEdit, onDelete, onViewDetails, onRequestVerification }) {
   const {
     id,
     title,
@@ -17,8 +17,9 @@ export default function ListingCard({ listing, onEdit, onDelete, onViewDetails }
   } = listing;
 
   const displayPrice = estimatedValue ?? price ?? 0;
-  // If property has documents, we can consider it having images in the future, for now placeholder
-  const coverImg = '/src/assets/hero-house.jpg';
+  
+  const propertyImageDoc = documents?.find(doc => doc.documentType === 'PROPERTY_IMAGE' || doc.type === 'PROPERTY_IMAGE');
+  const coverImg = propertyImageDoc?.fileUrl || propertyImageDoc?.url || propertyImageDoc?.downloadUrl || '/src/assets/hero-house.jpg';
 
   return (
     <div className={styles.card}>
@@ -79,6 +80,11 @@ export default function ListingCard({ listing, onEdit, onDelete, onViewDetails }
           <button className={styles.dangerBtn} onClick={() => onDelete && onDelete(id)}>
             Delete
           </button>
+          {status !== 'VERIFIED' && status !== 'VERIFICATION_PENDING' && (
+            <button className={styles.primaryBtn} onClick={() => onRequestVerification && onRequestVerification(id, title)} style={{backgroundColor: '#e67e22', color: '#fff'}}>
+              Pay Verification Fee
+            </button>
+          )}
           <button className={styles.primaryBtn} onClick={() => onViewDetails && onViewDetails(id)}>
             Details
           </button>

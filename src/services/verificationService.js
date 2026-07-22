@@ -21,6 +21,11 @@ export const verificationService = {
     return apiClient.get('/api/v1/verifications', { params });
   },
 
+  /** Get all verifications requested by current user */
+  myVerifications: async (params) => {
+    return apiClient.get('/api/v1/verifications/my', { params });
+  },
+
   /** Assign verification to an officer */
   assign: async (id, payload) => {
     return apiClient.post(`/api/v1/verifications/${id}/assign`, { body: payload });

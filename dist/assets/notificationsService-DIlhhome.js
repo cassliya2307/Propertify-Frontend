@@ -1,0 +1,1 @@
+import{c as i}from"./index-C11Wl4nV.js";const n={list:async a=>i.get("/api/v1/notifications",{params:a}),markRead:async a=>i.patch(`/api/v1/notifications/${a}/read`),markAllRead:async()=>i.post("/api/v1/notifications/mark-all-read")};export{n};

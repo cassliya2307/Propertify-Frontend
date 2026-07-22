@@ -30,24 +30,32 @@ function BuyerDocuments() {
     const file = e.target.files[0];
     if (!file) return;
 
+    const propertyId = prompt("Enter the Property ID this document belongs to:");
+    if (!propertyId) {
+      alert("Property ID is required to upload a document.");
+      e.target.value = '';
+      return;
+    }
+
     setIsUploading(true);
     try {
-      const res = await documentsService.upload({
-        title: file.name,
-        type: 'title-deed',
-        uploadedBy: user?.name || 'Buyer Client',
-        propertyId: 'PROP-001',
-        status: 'pending'
-      });
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('documentType', 'TITLE_DEED');
+      formData.append('documentName', file.name);
+      formData.append('propertyId', propertyId);
+
+      const res = await documentsService.upload(formData);
       if (res.success && res.data) {
         setDocuments(prev => [res.data, ...prev]);
-        alert('Document uploaded successfully under pending review.');
+        alert('Document uploaded successfully.');
       }
     } catch (err) {
       console.error(err);
-      alert('Upload failed. Please try again.');
+      alert('Upload failed. Please check the Property ID and try again.');
     } finally {
       setIsUploading(false);
+      e.target.value = '';
     }
   };
 

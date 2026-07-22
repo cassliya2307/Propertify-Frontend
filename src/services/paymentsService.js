@@ -25,6 +25,11 @@ export const paymentsService = {
     return apiClient.patch(`/api/v1/payments/${id}/status`, { body: payload });
   },
 
+  /** Simulate webhook */
+  simulateWebhook: async (payload) => {
+    return apiClient.post('/api/v1/payments/webhook', { body: payload });
+  },
+
   // ── Backward Compatibility Wrappers ──
   listEscrows: async (params) => {
     // Escrow endpoint does not exist in backend contract. Fallback to empty.

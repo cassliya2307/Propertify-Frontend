@@ -85,7 +85,7 @@ function BuyerDashboard() {
       setFavorites(Array.isArray(storedFavs) ? storedFavs : []);
 
       // 3. Get verifications
-      const verifRes = await verificationService.list().catch(e => ({ success: false }));
+      const verifRes = await verificationService.myVerifications().catch(e => ({ success: false }));
       setVerifications(extractArray(verifRes));
 
       // 4. Get escrows
@@ -250,7 +250,15 @@ function BuyerDashboard() {
           {/* Active Verification card status */}
           <div className={styles.sectionWrapper}>
             <h3 className={styles.sectionTitle}>Asset Verification Filing</h3>
-            <VerificationCard verification={activeVerification} />
+            {verifications.length > 0 ? (
+              verifications.map(v => (
+                <div key={v.id} style={{ marginBottom: '1rem' }}>
+                  <VerificationCard verification={v} />
+                </div>
+              ))
+            ) : (
+              <VerificationCard verification={{ id: 'N/A', propertyName: 'No active audits', status: 'pending', progress: 0 }} />
+            )}
           </div>
 
           {/* Active Insurance Policy */}
@@ -305,6 +313,17 @@ function BuyerDashboard() {
                   </svg>
                 }
                 onClick={() => navigate('/buyer/documents')}
+              />
+              <QuickActionCard
+                title="Verify External Property"
+                description="Verify unlisted real estate"
+                icon={
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                  </svg>
+                }
+                onClick={() => navigate('/buyer/verify-external')}
               />
               <QuickActionCard
                 title="Contact Support"

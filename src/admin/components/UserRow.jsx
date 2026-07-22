@@ -4,13 +4,15 @@ import RoleBadge from './RoleBadge.jsx';
 import styles from './UserRow.module.css';
 
 function getInitials(name) {
-  return name.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
+  const safeName = name || 'Unknown';
+  return safeName.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
 }
 
 function getAvatarColor(name) {
+  const safeName = name || 'Unknown';
   const colors = ['#2D6A4F','#2563EB','#7C3AED','#EA580C','#0891B2','#BE185D','#16A34A','#B45309'];
   let hash = 0;
-  for (const ch of name) hash = ch.charCodeAt(0) + ((hash << 5) - hash);
+  for (const ch of safeName) hash = ch.charCodeAt(0) + ((hash << 5) - hash);
   return colors[Math.abs(hash) % colors.length];
 }
 
@@ -52,7 +54,7 @@ function UserRow({ user, onView, onEdit, onDelete, onDeactivate, onResetPassword
             {initials}
           </span>
           <span className={styles.nameText}>
-            <span className={styles.fullName}>{user.name}</span>
+            <span className={styles.fullName}>{user.name || 'Unknown User'}</span>
             <span className={styles.userId}>#{user.id}</span>
           </span>
         </button>

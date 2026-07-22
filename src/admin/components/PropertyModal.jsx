@@ -90,12 +90,22 @@ function PropertyModal({ mode, property, onClose, onSave }) {
     const selectedOwner = owners.find(o => o.id === form.ownerId);
     const ownerName = selectedOwner ? selectedOwner.name : 'Unknown Owner';
 
-    onSave({
+    // Map frontend 'form' fields to backend DTO fields
+    const payload = {
       ...(isEdit ? { id: property.id, createdDate: property.createdDate, status: property.status, trustScore: property.trustScore, insuranceStatus: property.insuranceStatus } : {}),
-      ...form,
-      price: Number(form.price),
-      ownerName
-    });
+      title: form.title,
+      description: form.description,
+      propertyType: form.type.toUpperCase().replace('-', '_'), // e.g. 'residential' -> 'RESIDENTIAL', 'mixed-use' -> 'MIXED_USE'
+      streetAddress: form.address,
+      city: form.city,
+      state: form.state,
+      estimatedValue: Number(form.price),
+      ownerId: form.ownerId,
+      ownerName: ownerName,
+      // Pass extra info like size/gps if backend allows or keep in description
+    };
+
+    onSave(payload);
   };
 
   return (
